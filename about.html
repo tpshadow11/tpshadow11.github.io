@@ -10,7 +10,7 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <a href="index.html" class="nav-logo">Troy Pham</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
@@ -25,7 +25,7 @@
     <section class="hero hero--short">
       <div class="hero-text">
         <div class="hero-tag">Who I am</div>
-        <h1 class="hero-title">About<br /><span class="accent">Me</span></h1>
+        <h1 class="hero-title">About <span class="accent">Me</span></h1>
       </div>
       <div class="hero-photo"><img src="assets/images/troy.jpg" alt="Troy Pham" /></div>
     </section>
@@ -38,6 +38,61 @@
         <p>Outside of class, I enjoy photography, hiking, and playing guitar. I listen to US-UK pop, rock, V-pop, K-pop, and J-pop, and I recently started posting music covers on YouTube again.</p>
       </div>
 
+    </section>
+
+    <section class="section">
+      <h2 class="section-label" id="experience">Experience</h2>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <div><span class="exp-title">AI Researcher</span> — <span class="exp-org">Algoverse AI</span></div>
+            <span class="exp-date">May 2026 – Aug 2026</span>
+          </div>
+          <ul>
+            <li>Researched simulation-grounded self-correction for Vision-Language-Action (VLA) robot policies, testing whether natural-language failure diagnoses help a 7B OpenVLA policy recover on the LIBERO manipulation benchmark.</li>
+            <li>Built a Modal GPU evaluation harness that captures failed episodes and replays them deterministically for matched-pair experiments. Fixed a seeding bug that raised failure reproducibility from about half of replays to 30 of 33 in a follow-up test.</li>
+            <li>Automated failure diagnosis with the Claude API, LoRA-fine-tuned OpenVLA-7B on synthetic reflection data, and benchmarked five VLA architectures (OpenVLA, CogACT, MemVLA, π0, G0.5).</li>
+          </ul>
+          <a href="algoverse-vla-research.html" class="exp-more">Read the research journal &rarr;</a>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <div><span class="exp-title">Internal Vice President — Electrical Team Member - Controls Team Member</span> — <span class="exp-org">Underwater Robotics at Berkeley</span></div>
+            <span class="exp-date">Jan 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Organizing club logistics and member engagement as Internal Vice President.</li>
+            <li>Integrating circuit, power, and battery systems and creating PCB schematics using KiCad, GitHub, and Autodesk for the club's autonomous underwater vehicle (AUV).</li>
+            <li>Coordinating with the Electrical and Mechanical Leads on AUV construction, and representing the club at outreach events and competitions.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <div><span class="exp-title">Test Organizer — Operations &amp; Activities Team</span> — <span class="exp-org">Berkeley Math Tournament</span></div>
+            <span class="exp-date">Sep 2025 – Present</span>
+          </div>
+          <ul>
+            <li>Problem Writer / Puzzle Test Organizer: write discrete/abstract math problems for a tournament that draws 2,000+ Bay Area high school and middle school students.</li>
+            <li>Operations: manage student check-in for competing coaches and teams.</li>
+            <li>Logistics: host Estimathon activities and help organize the online satellite (BMT Online) track.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <div><span class="exp-title">Math Tutor — Front Desk</span> — <span class="exp-org">Orange Coast College</span></div>
+            <span class="exp-date">Sep 2024 – May 2025</span>
+          </div>
+          <ul>
+            <li>Supported students one-on-one and in small study groups of up to 5, working through course material and concepts.</li>
+            <li>Handled front-desk operations: paperwork, calculator rentals, and center updates.</li>
+          </ul>
+        </div>
+
+      </div>
     </section>
 
     <section class="section" id="skills">
@@ -264,60 +319,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-label" id="experience">Experience</h2>
-      <div class="exp-list">
-
-        <div class="exp-item">
-          <div class="exp-head">
-            <div><span class="exp-title">AI Researcher</span> — <span class="exp-org">Algoverse AI</span></div>
-            <span class="exp-date">May 2026 – Aug 2026</span>
-          </div>
-          <ul>
-            <li>Researched simulation-grounded self-correction for Vision-Language-Action (VLA) robot policies, testing whether natural-language failure diagnoses help a 7B OpenVLA policy recover on the LIBERO manipulation benchmark.</li>
-            <li>Built a Modal GPU evaluation harness that captures failed episodes and replays them deterministically for matched-pair experiments. Fixed a seeding bug that raised failure reproducibility from about half of replays to 30 of 33 in a follow-up test.</li>
-            <li>Automated failure diagnosis with the Claude API, LoRA-fine-tuned OpenVLA-7B on synthetic reflection data, and benchmarked five VLA architectures (OpenVLA, CogACT, MemVLA, π0, G0.5).</li>
-          </ul>
-          <a href="algoverse-vla-research.html" class="exp-more">Read the research journal &rarr;</a>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-head">
-            <div><span class="exp-title">Internal Vice President — Electrical Team Member - Controls Team Member</span> — <span class="exp-org">Underwater Robotics at Berkeley</span></div>
-            <span class="exp-date">Jan 2026 – Present</span>
-          </div>
-          <ul>
-            <li>Organizing club logistics and member engagement as Internal Vice President.</li>
-            <li>Integrating circuit, power, and battery systems and creating PCB schematics using KiCad, GitHub, and Autodesk for the club's autonomous underwater vehicle (AUV).</li>
-            <li>Coordinating with the Electrical and Mechanical Leads on AUV construction, and representing the club at outreach events and competitions.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-head">
-            <div><span class="exp-title">Test Organizer — Operations &amp; Activities Team</span> — <span class="exp-org">Berkeley Math Tournament</span></div>
-            <span class="exp-date">Sep 2025 – Present</span>
-          </div>
-          <ul>
-            <li>Problem Writer / Puzzle Test Organizer: write discrete/abstract math problems for a tournament that draws 2,000+ Bay Area high school and middle school students.</li>
-            <li>Operations: manage student check-in for competing coaches and teams.</li>
-            <li>Logistics: host Estimathon activities and help organize the online satellite (BMT Online) track.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-head">
-            <div><span class="exp-title">Math Tutor — Front Desk</span> — <span class="exp-org">Orange Coast College</span></div>
-            <span class="exp-date">Sep 2024 – May 2025</span>
-          </div>
-          <ul>
-            <li>Supported students one-on-one and in small study groups of up to 5, working through course material and concepts.</li>
-            <li>Handled front-desk operations: paperwork, calculator rentals, and center updates.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
   </main>
 
   <footer class="footer">

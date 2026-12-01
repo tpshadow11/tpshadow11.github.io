@@ -11,7 +11,7 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <a href="index.html" class="nav-logo">Troy Pham</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -47,6 +47,15 @@
     </section>
 
     <section class="section project-body">
+      <nav class="page-toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#what-broke">What broke</a>
+        <a href="#learned">What I learned</a>
+      </nav>
+
       <dl class="at-a-glance">
         <div><dt>Role</dt><dd>Solo developer</dd></div>
         <div><dt>Type</dt><dd>Hackathon project</dd></div>
@@ -61,7 +70,7 @@
         <div class="stat"><span class="stat-num">6</span><span class="stat-label">built-in sample logs: 3 robot field tests, Python, web build, and Android</span></div>
       </div>
 
-      <h2>Problem</h2>
+      <h2 id="problem">Problem</h2>
       <p>
         When a robot stops during a field test, the evidence is usually a long exported log, and
         the decision about the next run has to be made on the spot, often with bad connectivity.
@@ -79,7 +88,7 @@
       </div>
       <p class="diagram-caption">A walkthrough of LogLens running in Chrome: on-device triage, strict private mode, and a cloud deep dive. <a href="https://youtu.be/QDbOunZtaZY" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></p>
 
-      <h2>Approach</h2>
+      <h2 id="approach">Approach</h2>
 
       <h3 class="sub-h">1. Local evidence selection, before any AI runs</h3>
       <p>
@@ -119,7 +128,7 @@
         <li><strong>Deep dive</strong> separates what the log proves from hypotheses, lists competing causes, and suggests the next check that tells them apart, with no made-up confidence percentages. It reuses exactly the evidence the user already approved, so redactions carry forward.</li>
       </ul>
 
-      <h2>Results</h2>
+      <h2 id="results">Results</h2>
       <p>The built-in samples double as test cases, each with a known answer:</p>
       <div class="spec-table-wrap">
         <table class="spec-table spec-table--wrap">
@@ -133,7 +142,7 @@
         </table>
       </div>
 
-      <h2>What broke, and how I fixed it</h2>
+      <h2 id="what-broke">What broke, and how I fixed it</h2>
 
       <div class="broke">
         <h4>Repeated warnings crowded out the real failure</h4>
@@ -160,7 +169,7 @@
         </dl>
       </div>
 
-      <h2>What I learned</h2>
+      <h2 id="learned">What I learned</h2>
       <ul>
         <li><strong>The prompt is only as good as the evidence.</strong> The biggest quality gain came from changing what reached the model, not from changing the model or the wording.</li>
         <li><strong>Test with logs that have a known answer.</strong> Each sample encodes the failure it should find, which made regressions obvious.</li>

@@ -17,8 +17,14 @@ filterBtns.forEach(btn => {
   });
 });
 
+// Respect reduced-motion: no autoplaying video, no card fade-in
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduceMotion) {
+  document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+}
+
 // Fade in cards on load
-document.querySelectorAll('.card').forEach((card, i) => {
+if (!reduceMotion) document.querySelectorAll('.card').forEach((card, i) => {
   card.style.opacity = '0';
   card.style.transform = 'translateY(16px)';
   card.style.transition = `opacity 0.4s ease ${i * 0.07}s, transform 0.4s ease ${i * 0.07}s`;

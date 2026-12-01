@@ -11,7 +11,7 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <a href="index.html" class="nav-logo">Troy Pham</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -45,6 +45,15 @@
     </section>
 
     <section class="section project-body">
+      <nav class="page-toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#what-broke">What broke</a>
+        <a href="#learned">What I learned</a>
+      </nav>
+
       <dl class="at-a-glance">
         <div><dt>Role</dt><dd>AI Researcher, on a four-person team</dd></div>
         <div><dt>Program</dt><dd>Algoverse AI Research</dd></div>
@@ -60,7 +69,7 @@
         <div class="stat"><span class="stat-num">2.8k+</span><span class="stat-label">lines of pipeline code I wrote (fine-tuning, control eval, G0.5)</span></div>
       </div>
 
-      <h2>Problem</h2>
+      <h2 id="problem">Problem</h2>
       <p>
         Vision-Language-Action (VLA) models such as <strong>OpenVLA</strong> map a camera image and a
         language instruction (<em>"pick up the black bowl and place it on the plate"</em>) directly to
@@ -82,7 +91,7 @@
         <figcaption>OpenVLA-7B in our harness on the LIBERO-Goal task <em>"put the wine bottle on the rack"</em> (episode 10, success). The policy sees only this camera view and the instruction, and outputs arm actions step by step.</figcaption>
       </figure>
 
-      <h2>Approach</h2>
+      <h2 id="approach">Approach</h2>
       <p>
         A three-stage pipeline wrapped around OpenVLA's official LIBERO evaluation loop and run
         serverlessly on Modal GPUs. The hooks are switched off by default, so with no flags set the
@@ -171,7 +180,7 @@
         </div>
       </div>
 
-      <h2>Results</h2>
+      <h2 id="results">Results</h2>
 
       <h3 class="sub-h">Baseline benchmark</h3>
       <p>Success rates from our harness before any feedback was added. Stronger models sit near the ceiling, which is why OpenVLA, with failure rates of 16–33%, became the main test subject for recovery.</p>
@@ -202,7 +211,7 @@
         <div><span>After action fine-tuning</span>No coherent text, even with action tokens banned and a minimum length enforced.</div>
       </div>
 
-      <h2>What broke, and how I fixed it</h2>
+      <h2 id="what-broke">What broke, and how I fixed it</h2>
 
       <div class="broke">
         <h4>Replays didn't reproduce the original failures</h4>
@@ -238,7 +247,7 @@
         </dl>
       </div>
 
-      <h2>What I learned</h2>
+      <h2 id="learned">What I learned</h2>
       <ul>
         <li><strong>Check the measurement before the result.</strong> Before the seeding fix, half the apparent recoveries were replay noise. Now I validate the setup on a case with a known answer first.</li>
         <li><strong>Rule out the easy explanation.</strong> Fine-tuning on the feedback prompt removed "the model has never seen this prompt" as an explanation, which made the result much more meaningful.</li>

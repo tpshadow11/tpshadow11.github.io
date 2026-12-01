@@ -11,7 +11,7 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <a href="index.html" class="nav-logo">Troy Pham</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -43,6 +43,15 @@
     </section>
 
     <section class="section project-body">
+      <nav class="page-toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#what-broke">What broke</a>
+        <a href="#learned">What I learned</a>
+      </nav>
+
       <dl class="at-a-glance">
         <div><dt>Role</dt><dd>Solo project</dd></div>
         <div><dt>Type</dt><dd>Independent project</dd></div>
@@ -58,7 +67,7 @@
         <div class="stat"><span class="stat-num">20.9k</span><span class="stat-label">parameters in the residual head, 29% the size of the backbone</span></div>
       </div>
 
-      <h2>Problem</h2>
+      <h2 id="problem">Problem</h2>
       <p>
         A common way to deploy learned robot policies is a <strong>frozen pretrained backbone</strong>
         (for example a Vision-Language-Action model), a <strong>small residual policy</strong>
@@ -79,7 +88,7 @@
         <figcaption>robomimic <em>Lift</em> in robosuite (MuJoCo): reach the cube, close the gripper on it, and lift it above a success height.</figcaption>
       </figure>
 
-      <h2>Approach</h2>
+      <h2 id="approach">Approach</h2>
 
       <h3 class="sub-h">1. A frozen BC backbone</h3>
       <p>
@@ -144,7 +153,7 @@
         rotation, and a binary gripper), and per-axis limits map directly onto real hardware limits.
       </p>
 
-      <h2>Results</h2>
+      <h2 id="results">Results</h2>
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead><tr><th>Metric</th><th class="num">BC backbone</th><th class="num">BC + residual + shield</th></tr></thead>
@@ -162,7 +171,7 @@
         results are directly comparable.
       </p>
 
-      <h2>What broke, and how I'm fixing it</h2>
+      <h2 id="what-broke">What broke, and how I'm fixing it</h2>
 
       <div class="broke">
         <h4>The install step failed silently</h4>
@@ -191,7 +200,7 @@
         </dl>
       </div>
 
-      <h2>What I learned</h2>
+      <h2 id="learned">What I learned</h2>
       <ul>
         <li><strong>Diagnose before you design.</strong> Classifying every failure showed the problem was the last 3 cm of approach and the grasp timing, which shaped every residual decision.</li>
         <li><strong>Derive limits from the data.</strong> Per-dimension bounds from BC's actual errors and the demonstrators' actual range beat any single hand-picked number.</li>

@@ -10,7 +10,7 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <a href="index.html" class="nav-logo">Troy Pham</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -40,12 +40,20 @@
           <a href="assets/circuits/treble-boost.asc" download class="btn btn-ghost">Download LTSpice Schematic (.asc)</a>
         </div>
       </div>
-      <div class="hero-photo"><img src="assets/images/troy.jpg" alt="Troy Pham" /></div>
     </section>
 
     <section class="section project-body">
+      <nav class="page-toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#what-broke">What didn't match</a>
+        <a href="#learned">What I learned</a>
+      </nav>
 
-      <h2>Problem</h2>
+
+      <h2 id="problem">Problem</h2>
       <p>
         This circuit sits between an electric guitar and its amplifier. It's a
         non-inverting op-amp gain stage combined with a high-pass and low-pass filter,
@@ -56,7 +64,7 @@
         pleasant distorted tone, with a 10k gain-select pot for how hard it hits.
       </p>
 
-      <h2>Approach</h2>
+      <h2 id="approach">Approach</h2>
       <h3 class="sub-h">Symbolic transfer function</h3>
       <div class="formula-block">
         H(ω) ≈ A × HPF × LPF<br /><br />
@@ -97,7 +105,7 @@
         </figure>
       </div>
 
-      <h2>Results</h2>
+      <h2 id="results">Results</h2>
       <h3 class="sub-h">Bench measurements</h3>
       <div class="shot-grid wide">
         <figure class="shot">
@@ -127,7 +135,7 @@
         </table>
       </div>
 
-      <h2>What didn't match, and why</h2>
+      <h2 id="what-broke">What didn't match, and why</h2>
 
       <div class="broke">
         <h4>The upper cutoff landed far above the design</h4>
@@ -147,7 +155,7 @@
         </dl>
       </div>
 
-      <h2>What I learned</h2>
+      <h2 id="learned">What I learned</h2>
       <ul>
         <li><strong>Compare three ways.</strong> Hand math, simulation, and bench measurement each catch different mistakes; putting them in one table made the gaps obvious.</li>
         <li><strong>Simulate before you solder.</strong> SPICE flagged the cutoff shift before the breadboard did.</li>
