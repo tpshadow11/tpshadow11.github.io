@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogLens — Troy</title>
+  <meta name="description" content="LogLens: private, offline AI that reads robot and error logs, with on-device Gemini Nano triage and consent-based cloud deep dives via Firebase AI Logic." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" /><path d="M9.5 20v-6h5v6" /></svg></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="journals.html" class="active">Journals</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero hero--short">
+      <div class="hero-text">
+        <a href="journals.html" class="back-link">&larr; Back to Journals</a>
+        <div class="hero-tag">Hackathon Project | #BuildHybridAI 2026</div>
+        <h1 class="hero-title">Log<span class="accent">Lens.</span></h1>
+        <p class="hero-sub">Private, offline AI that reads your error logs. Built first for robotics field tests: the robot stopped, you have an exported log, a laptop, and patchy Wi-Fi. LogLens triages the log with Gemini Nano on your own device and only uses the cloud when you approve exactly what gets sent.</p>
+        <p class="headline-result"><b>Headline</b>On-device diagnosis with Gemini Nano &middot; cloud only with consent &middot; the real failure at the end of a 183-line noisy log now reaches the model</p>
+        <div class="project-meta">
+          <span class="tech-pill">TypeScript</span>
+          <span class="tech-pill">Firebase AI Logic</span>
+          <span class="tech-pill">Gemini Nano (on-device)</span>
+          <span class="tech-pill">Gemini (cloud)</span>
+          <span class="tech-pill">App Check</span>
+          <span class="tech-pill">Vite</span>
+          <span class="tech-pill">Firebase Hosting</span>
+        </div>
+        <div class="resource-row" style="margin-top:1.5rem;">
+          <a href="https://loglens-e7f60.web.app" target="_blank" rel="noopener" class="btn btn-primary">Live Demo &nearr;</a>
+          <a href="https://github.com/tpshadow11/BuildHybridAI-2026" target="_blank" rel="noopener" class="btn btn-ghost">Code on GitHub &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-body">
+      <dl class="at-a-glance">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Type</dt><dd>Hackathon project</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2026</dd></div>
+        <div><dt>Domain</dt><dd>Developer tools | On-device AI | Robotics</dd></div>
+      </dl>
+
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">log lines leave the laptop without the user approving the exact text</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">inference routes, each chosen per feature (on-device, cloud after consent, prefer cloud)</span></div>
+        <div class="stat"><span class="stat-num">183</span><span class="stat-label">line noisy test log whose real failure sits in the last 2 lines</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">built-in sample logs: 3 robot field tests, Python, web build, and Android</span></div>
+      </div>
+
+      <h2>Problem</h2>
+      <p>
+        When a robot stops during a field test, the evidence is usually a long exported log, and
+        the decision about the next run has to be made on the spot, often with bad connectivity.
+        Pasting that log into a public chatbot isn't always allowed, and logs are noisy: hundreds of
+        harmless warnings can bury the one line that explains the failure.
+      </p>
+      <p>
+        I wanted a tool that reads the log <strong>privately</strong>, works <strong>offline</strong>,
+        and is honest about what it didn't see.
+      </p>
+
+      <h3 class="sub-h">Demo</h3>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/QDbOunZtaZY" title="LogLens demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="diagram-caption">A walkthrough of LogLens running in Chrome: on-device triage, strict private mode, and a cloud deep dive. <a href="https://youtu.be/QDbOunZtaZY" target="_blank" rel="noopener">Watch on YouTube &nearr;</a></p>
+
+      <h2>Approach</h2>
+
+      <h3 class="sub-h">1. Local evidence selection, before any AI runs</h3>
+      <p>
+        On-device models have small context windows, so LogLens first builds a compact evidence
+        packet in the browser, with no AI involved. It counts fatals, errors, and warnings across the
+        whole log, collapses repeated messages into one line with a count and line range, and fills
+        the packet in a fixed priority order so noise can never push out the decisive lines:
+      </p>
+      <ul>
+        <li><strong>Full-log severity counts</strong>, always first.</li>
+        <li><strong>Every distinct fatal</strong> and <strong>every distinct error</strong>, with surrounding context.</li>
+        <li><strong>The end of the run</strong>, so the model sees how things finished.</li>
+        <li><strong>Collapsed warnings</strong>, last.</li>
+      </ul>
+
+      <h3 class="sub-h">2. Hybrid inference, chosen per feature</h3>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Feature</th><th>Where it runs</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Quick diagnosis</td><td>On-device only (Gemini Nano)</td><td>The log never leaves the machine; works offline</td></tr>
+            <tr><td>Quick diagnosis, no Nano</td><td>Cloud, after approval</td><td>The user sees and can edit the exact excerpt first</td></tr>
+            <tr><td>Deep dive</td><td>Prefer cloud</td><td>Stronger reasoning; falls back to on-device offline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A badge on every answer shows whether it ran on-device or in the cloud. A strict private mode
+        never uses the cloud at all, and App Check protects every AI request.
+      </p>
+
+      <h3 class="sub-h">3. Answers that are honest about gaps</h3>
+      <ul>
+        <li><strong>Earliest clue vs. first error:</strong> the diagnosis separates the first reported error from the earliest relevant clue, which is often a warning before it, and says whether the system recovered.</li>
+        <li><strong>Clickable line numbers</strong> jump straight to the cited line in the log.</li>
+        <li><strong>Incomplete answers are flagged</strong> if a detected fatal or error didn't fit in the evidence, or the model claims "no errors" when LogLens found some.</li>
+        <li><strong>Deep dive</strong> separates what the log proves from hypotheses, lists competing causes, and suggests the next check that tells them apart, with no made-up confidence percentages. It reuses exactly the evidence the user already approved, so redactions carry forward.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <p>The built-in samples double as test cases, each with a known answer:</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Sample log</th><th>What LogLens has to get right</th></tr></thead>
+          <tbody>
+            <tr><td>Robot (AUV) field-test failure</td><td>The chain: IMU drops off USB &rarr; estimator goes blind &rarr; heading controller winds up &rarr; safety monitor kills the thrusters</td></tr>
+            <tr><td>Robot mission, 183 noisy lines</td><td>180 harmless warnings, then the real failure on lines 182&ndash;183 (missing route file, mission cancelled)</td></tr>
+            <tr><td>Robot: stale camera frame</td><td>The earliest clue is a warning (a frame 1,800 ms old); the first error is the planner losing its pose; the vehicle stops safely, which is not a crash</td></tr>
+            <tr><td>Python, web build, Android</td><td>The same pipeline on everyday crash and build logs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What broke, and how I fixed it</h2>
+
+      <div class="broke">
+        <h4>Repeated warnings crowded out the real failure</h4>
+        <dl>
+          <dt>Symptom</dt><dd>On the 183-line mission log, the diagnosis never mentioned the missing route file or the cancelled mission, the two lines that actually explained the failure.</dd>
+          <dt>Cause</dt><dd>The first version added every matched line to the excerpt in log order and cut it off at 6,000 characters. The 180 warnings filled the budget, so the final two lines were truncated before they reached the model.</dd>
+          <dt>Fix</dt><dd>Rebuilt how the excerpt is assembled: repeated messages collapse into one line with a count, every distinct fatal and error is reserved a place first, and the end of the run is always included. Both final lines now reach the model, and if anything decisive still doesn't fit, the answer is marked incomplete.</dd>
+        </dl>
+      </div>
+
+      <div class="broke">
+        <h4>A controlled safe stop was described as a crash</h4>
+        <dl>
+          <dt>Symptom</dt><dd>On the stale-camera sample the vehicle stops safely by design, but the diagnosis could still call it a crash, and it didn't separate the early warning from the later error.</dd>
+          <dt>Fix</dt><dd>The diagnosis now reports the first reported error and the earliest relevant clue separately, says whether the system recovered, and labels anything as noise only with a reason. Explicit log-level tags also now take priority over keyword guesses, and each line is counted once.</dd>
+        </dl>
+      </div>
+
+      <div class="broke">
+        <h4>The cloud fallback was silent</h4>
+        <dl>
+          <dt>Symptom</dt><dd>Outside strict mode, triage used a "prefer on-device" route, so on machines without Gemini Nano it fell back to the cloud automatically, without the user seeing what was sent.</dd>
+          <dt>Fix</dt><dd>Without Nano, the button becomes <em>Review excerpt for cloud analysis</em> and shows the exact, editable text before anything leaves the laptop. Strict private mode never uses the cloud.</dd>
+        </dl>
+      </div>
+
+      <h2>What I learned</h2>
+      <ul>
+        <li><strong>The prompt is only as good as the evidence.</strong> The biggest quality gain came from changing what reached the model, not from changing the model or the wording.</li>
+        <li><strong>Test with logs that have a known answer.</strong> Each sample encodes the failure it should find, which made regressions obvious.</li>
+        <li><strong>Privacy has to be visible.</strong> Showing the exact excerpt and an on-device/cloud badge on every answer makes the privacy promise something the user can check.</li>
+      </ul>
+
+      <h3 class="sub-h">Skills this built</h3>
+      <ul>
+        <li><strong>Product engineering</strong>: a complete, deployed web app with a consent flow, strict mode, and clear failure states.</li>
+        <li><strong>On-device and hybrid AI</strong>: Firebase AI Logic routing between Gemini Nano in Chrome and cloud Gemini, with App Check.</li>
+        <li><strong>Prompt and context design</strong>: evidence budgets, priority-ordered context, and answers that flag their own gaps.</li>
+        <li><strong>TypeScript and web tooling</strong>: Vite, Firebase Hosting, and browser-side log parsing.</li>
+      </ul>
+
+      <div class="resource-row" style="margin-top:2rem;">
+        <a href="journals.html" class="btn btn-ghost">&larr; All Journals</a>
+        <a href="https://loglens-e7f60.web.app" target="_blank" rel="noopener" class="btn btn-primary">Try the Live Demo &nearr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Troy &mdash; UC Berkeley &rsquo;27</p>
+    <div class="footer-links">
+      <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

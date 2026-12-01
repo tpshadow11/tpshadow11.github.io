@@ -29,7 +29,7 @@
         <div class="hero-tag">Algoverse AI Research | Summer 2026</div>
         <h1 class="hero-title">Teaching Robots<br /><span class="accent">to Self-Correct.</span></h1>
         <p class="hero-sub">Can a robot policy that has already failed be steered into recovering with natural-language feedback? I built the GPU evaluation infrastructure to test that question rigorously on a 7B-parameter Vision-Language-Action model.</p>
-        <p class="headline-result"><b>Headline</b>Replay reproducibility ~50% &rarr; 92%+ after my seeding fix &middot; 100 matched pairs &middot; 5 VLA architectures benchmarked</p>
+        <p class="headline-result"><b>Headline</b>Replay reproducibility ~50% &rarr; 30/33 after my seeding fix &middot; 100 matched pairs &middot; 5 VLA architectures benchmarked</p>
         <div class="project-meta">
           <span class="tech-pill">Python</span>
           <span class="tech-pill">PyTorch</span>
@@ -46,7 +46,7 @@
 
     <section class="section project-body">
       <dl class="at-a-glance">
-        <div><dt>Role</dt><dd>AI Researcher, on a six-person team</dd></div>
+        <div><dt>Role</dt><dd>AI Researcher, on a four-person team</dd></div>
         <div><dt>Program</dt><dd>Algoverse AI Research</dd></div>
         <div><dt>Timeline</dt><dd>May – Aug 2026</dd></div>
         <div><dt>Domain</dt><dd>Robot learning | VLA models | LLM self-correction</dd></div>
@@ -56,7 +56,7 @@
         <div class="stat"><span class="stat-num">7B</span><span class="stat-label">parameter VLA policy evaluated on cloud GPUs</span></div>
         <div class="stat"><span class="stat-num">5</span><span class="stat-label">VLA architectures benchmarked (OpenVLA, CogACT, MemVLA, π0, G0.5)</span></div>
         <div class="stat"><span class="stat-num">100</span><span class="stat-label">matched episode pairs in the main controlled experiment</span></div>
-        <div class="stat"><span class="stat-num">92%+</span><span class="stat-label">failure-replay reproducibility after my seeding fix (up from ~50%)</span></div>
+        <div class="stat"><span class="stat-num">30/33</span><span class="stat-label">failures reproduced on replay in a follow-up test after my seeding fix (up from about half)</span></div>
         <div class="stat"><span class="stat-num">2.8k+</span><span class="stat-label">lines of pipeline code I wrote (fine-tuning, control eval, G0.5)</span></div>
       </div>
 
@@ -209,7 +209,7 @@
         <dl>
           <dt>Symptom</dt><dd>With no feedback at all, replaying a failed episode reproduced the failure only 44–56% of the time, so about half of any "recoveries" were noise.</dd>
           <dt>Cause</dt><dd>LIBERO's <code>env.seed()</code> only reset NumPy's global random state. The replay loop skipped episodes, so each one consumed a different number of random draws than in the original run, and the policy's PyTorch random state was never reset at all.</dd>
-          <dt>Fix</dt><dd>Reseed NumPy <em>and</em> PyTorch with <code>set_seed_everywhere(episode_idx)</code> before every <code>env.reset()</code>. Divergences dropped to 0/5, then 3/33 on a larger batch; the remainder comes from non-deterministic GPU float accumulation.</dd>
+          <dt>Fix</dt><dd>Reseed NumPy <em>and</em> PyTorch with <code>set_seed_everywhere(episode_idx)</code> before every <code>env.reset()</code>. Divergences dropped to 0/5 on a small batch, then 3/33 in a larger follow-up test (30 of 33 reproduced); the remainder comes from non-deterministic GPU float accumulation.</dd>
         </dl>
       </div>
 
@@ -251,7 +251,7 @@
         <li><strong>Robot learning</strong>: VLA policy inference, the LIBERO / RoboSuite / MuJoCo simulation stack, and deterministic rollout replay.</li>
         <li><strong>Model adaptation</strong>: LoRA fine-tuning of a 7B model, synthetic dataset construction, and checkpoint evaluation.</li>
         <li><strong>Experimental statistics</strong>: matched-pair design, McNemar's exact test, Clopper-Pearson intervals, and power analysis.</li>
-        <li><strong>Research collaboration</strong>: shared codebase and Git workflow on a six-person team, literature review, and technical writing.</li>
+        <li><strong>Research collaboration</strong>: shared codebase and Git workflow on a four-person team, literature review, and technical writing.</li>
       </ul>
 
       <div class="resource-row" style="margin-top:2rem;">

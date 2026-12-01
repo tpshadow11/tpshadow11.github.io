@@ -29,7 +29,7 @@
         <div class="hero-tag">Independent Project | Fall 2026</div>
         <h1 class="hero-title">Residual Policy<br /><span class="accent">Learning.</span></h1>
         <p class="hero-sub">Can a small learned correction, bounded and safety-shielded, fix where a frozen robot policy fails? I trained a behavior-cloning backbone on a simulated grasp-and-lift task, traced exactly where and why it fails, and designed a bounded residual policy and safety shield around it.</p>
-        <p class="headline-result"><b>Headline</b>Frozen BC backbone at 73.3% success &middot; failures traced to the last ~3 cm of the approach &middot; residual + shield runs at 1.83 ms p99</p>
+        <p class="headline-result"><b>Results</b>Baseline (BC) grasp success: 22/30 &middot; Residual + shield latency: 1.83 ms p99 &middot; Residual + shield grasp success: evaluation pending</p>
         <div class="project-meta">
           <span class="tech-pill">Python</span>
           <span class="tech-pill">PyTorch</span>
@@ -51,10 +51,10 @@
       </dl>
 
       <div class="stat-row">
-        <div class="stat"><span class="stat-num">73.3%</span><span class="stat-label">BC backbone success (22/30 rollouts, fixed seed)</span></div>
-        <div class="stat"><span class="stat-num">200</span><span class="stat-label">human demonstrations (9,666 transitions) used for training</span></div>
-        <div class="stat"><span class="stat-num">99%</span><span class="stat-label">of BC gripper errors fall within ±5 steps of the grasp</span></div>
-        <div class="stat"><span class="stat-num">1.83 ms</span><span class="stat-label">p99 latency for residual + shield, far inside a 50 ms control period</span></div>
+        <div class="stat"><span class="stat-num">22/30</span><span class="stat-label"><strong>Baseline (BC)</strong> grasp success on 30 seeded rollouts (73.3%)</span></div>
+        <div class="stat"><span class="stat-num">1.83 ms</span><span class="stat-label"><strong>Residual + shield</strong> p99 latency, far inside a 50 ms control period</span></div>
+        <div class="stat"><span class="stat-num">Pending</span><span class="stat-label"><strong>Residual + shield</strong> grasp success: evaluation re-run in progress</span></div>
+        <div class="stat"><span class="stat-num">99%</span><span class="stat-label">of BC gripper errors fall within &plusmn;5 steps of the grasp</span></div>
         <div class="stat"><span class="stat-num">20.9k</span><span class="stat-label">parameters in the residual head, 29% the size of the backbone</span></div>
       </div>
 

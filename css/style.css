@@ -1076,6 +1076,22 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
 .rollout-figure { max-width: 420px; margin-bottom: 1.5rem; }
 .rollout-figure video { display: block; width: 100%; aspect-ratio: 1 / 1; background: #000; border-bottom: 1px solid var(--border); }
 
+/* Responsive 16:9 video embed (YouTube) */
+.video-embed { position: relative; max-width: 780px; aspect-ratio: 16 / 9; margin-bottom: 0.6rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #000; }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* In-page anchors land below the sticky nav */
+.project-body [id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
+/* Text-heavy tables: let cells wrap instead of running off the page */
+.spec-table--wrap td { white-space: normal; }
+.spec-table--wrap td:first-child { white-space: nowrap; }
+.diagram-caption a { color: var(--accent2); border-bottom: 1px solid rgba(31, 98, 184, 0.3); }
+
+/* Text-only cards with no page to open */
+.card--static { cursor: default; }
+.card--static:hover { transform: none; box-shadow: 0 1px 2px rgba(28,32,38,0.04); border-color: var(--border); }
+
 /* ── Footer ───────────────────────────────────────────────────── */
 .footer {
   display: flex;
