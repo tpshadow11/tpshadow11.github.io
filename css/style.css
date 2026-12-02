@@ -1193,6 +1193,17 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
   .work-rows a { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
+.thumb-svg { display: block; width: 100%; height: auto; }
+.hero-figure { width: 420px; box-shadow: none; background: var(--bg2); }
+.hero-figure .thumb-svg { padding: 1rem 1rem 0.25rem; }
+.hero-figure figcaption { border-top: 1px solid var(--border); }
+.feature figure { padding: 1rem 1rem 0.5rem; }
+@media (max-width: 960px) { .hero-figure { width: 360px; } }
+
+/* BYOW demo: hide the macOS window title bar recorded in the video */
+.demo-crop { max-width: 900px; aspect-ratio: 1280 / 692; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: #000; margin-bottom: 0.75rem; }
+.demo-crop .demo-video { margin: -2.97% 0 0; border: 0; border-radius: 0; max-width: none; }
+
 /* ── Footer ───────────────────────────────────────────────────── */
 .footer {
   display: flex;

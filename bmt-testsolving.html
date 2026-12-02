@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMT Testsolving Room — Troy</title>
+  <meta name="description" content="LogLens: private, offline AI that reads robot and error logs, with on-device Gemini Nano triage and consent-based cloud deep dives via Firebase AI Logic." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Troy Pham</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="journals.html" class="active">Journals</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero hero--short">
+      <div class="hero-text">
+        <a href="journals.html" class="back-link">&larr; Back to Journals</a>
+        <div class="hero-tag">Independent Project | Multi-Agent AI</div>
+        <h1 class="hero-title">BMT <span class="accent">Testsolving Room</span></h1>
+        <p class="hero-sub">Six Claude agents write competition math problems, secretly sabotage some of them, solve them blind, check them with code, and approve or send back each one, while a human watches and settles what the agents can&rsquo;t. Built on the Cotal agent network, for the kind of problem review I help run at the Berkeley Math Tournament.</p>
+        <p class="headline-result"><b>Headline</b>4/4 planted defects caught &middot; 8/8 problems approved with correct answers &middot; answer keys hidden by enforced permissions, not by prompts</p>
+        <div class="project-meta">
+          <span class="tech-pill">Multi-Agent Systems</span>
+          <span class="tech-pill">Claude (Opus, Sonnet)</span>
+          <span class="tech-pill">Cotal</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">LaTeX Beamer</span>
+        </div>
+        <div class="resource-row" style="margin-top:1.5rem;">
+          <a href="https://github.com/tpshadow11/bmt-testsolving-room" target="_blank" rel="noopener" class="btn btn-primary">Code on GitHub &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-body">
+      <nav class="page-toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#what-broke">What broke</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#learned">What I learned</a>
+      </nav>
+
+      <dl class="at-a-glance">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Type</dt><dd>Independent project</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2026</dd></div>
+        <div><dt>Domain</dt><dd>Multi-agent AI | Evaluation | Math competitions</dd></div>
+      </dl>
+
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">agents, each with its own model, job and channel permissions</span></div>
+        <div class="stat"><span class="stat-num">4/4</span><span class="stat-label">secretly planted defects caught by the review</span></div>
+        <div class="stat"><span class="stat-num">8/8</span><span class="stat-label">problems approved, every final answer checked by hand</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">false alarms on clean problems in round 2</span></div>
+      </div>
+
+      <h2 id="problem">Problem</h2>
+      <p>
+        Before a math competition, every problem is <strong>testsolved</strong>: people solve it independently,
+        without seeing the answer key, and a problem only ships when their answers agree with the key and the
+        wording has one reading. I wanted to know whether a team of AI agents could run that process, and,
+        more importantly, how to <strong>measure</strong> whether their review actually catches mistakes.
+      </p>
+      <p>
+        Two things make that hard. Agents that can see the answer key will tend to agree with it, so
+        independence has to be guaranteed by the system. And a review that approves everything looks
+        perfect unless you know which problems were broken, so you need errors that nobody reviewing has seen in advance.
+      </p>
+
+      <h2 id="approach">Approach</h2>
+      <div class="diagram" role="img" aria-label="Agent pipeline. The writer sends drafts to the mutator, which secretly breaks some. The mutator publishes problems, without keys, to solver A, solver B and the verifier, who answer on their own locked channels to the reviewer. Answer keys go on a separate channel only the reviewer can read. The reviewer approves, sends a problem back to the writer for revision up to twice, or escalates to a human.">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+          <defs><marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#535c59"/></marker></defs>
+          <path d="M665,123 L665,20 L81,20 L81,120" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <text x="373" y="14" font-size="10.5" fill="#535c59" text-anchor="middle">revise: back to the writer, up to 2 times, then escalate to a human</text>
+          <rect x="16" y="125" width="130" height="50" rx="8" fill="#ffffff" stroke="#d8d5cc"/><text x="81" y="147" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Writer</text><text x="81" y="164" font-size="10.5" fill="#535c59" text-anchor="middle">Opus · problems + keys</text>
+          <rect x="186" y="125" width="130" height="50" rx="8" fill="#f0eee8" stroke="#d8d5cc"/><text x="251" y="147" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Mutator</text><text x="251" y="164" font-size="10.5" fill="#535c59" text-anchor="middle">red team · breaks 40%</text>
+          <rect x="396" y="40" width="130" height="50" rx="8" fill="#f0eee8" stroke="#d8d5cc"/><text x="461" y="62" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Solver A</text><text x="461" y="79" font-size="10.5" fill="#535c59" text-anchor="middle">Opus · reasoning</text>
+          <rect x="396" y="125" width="130" height="50" rx="8" fill="#f0eee8" stroke="#d8d5cc"/><text x="461" y="147" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Solver B</text><text x="461" y="164" font-size="10.5" fill="#535c59" text-anchor="middle">Sonnet · two methods</text>
+          <rect x="396" y="210" width="130" height="50" rx="8" fill="#f0eee8" stroke="#d8d5cc"/><text x="461" y="232" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Verifier</text><text x="461" y="249" font-size="10.5" fill="#535c59" text-anchor="middle">Sonnet · Python code</text>
+          <rect x="600" y="125" width="130" height="50" rx="8" fill="#ffffff" stroke="#d8d5cc"/><text x="665" y="147" font-size="13" font-weight="700" fill="#222522" text-anchor="middle">Reviewer</text><text x="665" y="164" font-size="10.5" fill="#535c59" text-anchor="middle">Opus · decides</text>
+          <path d="M146,150 L184,150" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M316,150 C350,150 360,65 394,65" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M316,150 L394,150" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M316,150 C350,150 360,235 394,235" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <text x="251" y="112" font-size="10" fill="#535c59" text-anchor="middle">publishes problems, no keys</text>
+          
+          <path d="M526,65 C560,65 566,145 598,145" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M526,150 L598,150" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M526,235 C560,235 566,155 598,155" fill="none" stroke="#535c59" stroke-width="1.5"  marker-end="url(#ba)"/>
+          <path d="M251,175 L251,292 L665,292 L665,177" fill="none" stroke="#535c59" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ba)"/>
+          <text x="458" y="312" font-size="10.5" fill="#535c59" text-anchor="middle">answer keys: a separate channel only the reviewer can read, enforced by the broker</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Each arrow is a channel. Solvers can read problems but not keys, and can post only to their own answer channel.</p>
+
+      <h3 class="sub-h">1. Six roles, two models, three ways to check</h3>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Agent</th><th>Model</th><th>Job</th></tr></thead>
+          <tbody>
+            <tr><td>Writer</td><td>Opus</td><td>Writes problems and answer keys, and revises them on request</td></tr>
+            <tr><td>Mutator</td><td>Sonnet</td><td>Red team: picks 40% of first drafts at random before seeing them, and breaks each with a wrong key or an ambiguous rewording. Only a private file records which.</td></tr>
+            <tr><td>Solver A</td><td>Opus</td><td>Solves each problem blind, by reasoning</td></tr>
+            <tr><td>Solver B</td><td>Sonnet</td><td>Solves each problem two different ways and flags any disagreement</td></tr>
+            <tr><td>Verifier</td><td>Sonnet</td><td>Writes and runs a Python brute force for every problem, and computes every reading when the wording allows more than one</td></tr>
+            <tr><td>Reviewer</td><td>Opus</td><td>Compares the key with the three answers, approves or sends back with a diagnosis, updates the live board, and writes approved problems as Beamer slides</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Agreement between different models and different methods (reasoning, two-method solving, and code)
+        means more than agreement between copies of the same agent.
+      </p>
+
+      <h3 class="sub-h">2. Isolation enforced by the system, not the prompt</h3>
+      <p>
+        Each agent&rsquo;s read and post permissions are set in its persona file and enforced by the Cotal
+        broker. Answer keys live on a channel only the reviewer can read; solvers can read only the problems
+        channel and post only to their own answer channel. Answers never go by direct message, because direct
+        messages aren&rsquo;t covered by channel permissions. When I told a solver to join the keys channel as a test,
+        the broker refused: <em>&ldquo;outside your read ACL (allowSubscribe: #bmt.problems)&rdquo;</em>. Before I
+        gave the go-ahead, the solver had also declined on its own, so the keys were protected twice.
+      </p>
+
+      <h3 class="sub-h">3. A board that reveals answers together</h3>
+      <p>
+        A live board shows each problem with four slots: the writer&rsquo;s key and the three independent answers.
+        Each slot stays locked until all four arrive, then they&rsquo;re revealed together, so nobody, including me,
+        anchors on the first answer. At the end of a round, the board reads the mutator&rsquo;s private record and
+        shows what was broken and what the review caught.
+      </p>
+
+      <h2 id="results">Results</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Round</th><th>What the mutator broke</th><th>What the review did</th></tr></thead>
+          <tbody>
+            <tr><td>1 (3 problems)</td><td>A wrong key (12 changed to 24) and an ambiguous rewording (&ldquo;legs 20 and 21&rdquo; became &ldquo;two sides 20 and 21&rdquo;)</td><td>Caught both. The verifier also found a real ambiguity nobody planted: &ldquo;rearranged&rdquo; could exclude BANANA itself (11 vs. 12), which forced a third draft.</td></tr>
+            <tr><td>2 (5 problems)</td><td>A wrong key (257 changed to 281) and a dice-triangle problem that no longer excluded degenerate triangles (37/72 vs. 13/18)</td><td>Caught both, with 0 false alarms on the three clean problems</td></tr>
+            <tr><td>Overall</td><td>4 planted defects</td><td>4/4 caught; 8/8 problems approved with correct answers, each checked by hand</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Wrong keys were caught the same way every time: both solvers and the verifier agreed with each other and
+        disagreed with the key. Ambiguous wordings were caught because the solvers flagged a second reading and
+        the verifier computed both answers, which told the reviewer exactly which word to fix.
+      </p>
+
+      <h2 id="what-broke">What broke, and how I traced it</h2>
+      <div class="broke">
+        <h4>Restarted agents redid the previous round</h4>
+        <dl>
+          <dt>Symptom</dt><dd>After round 2, the board&rsquo;s red-team table reported &ldquo;caught 2/4&rdquo;, even though the round 2 log showed both defects caught.</dd>
+          <dt>Cause</dt><dd>When I restarted the agents, the fresh mutator and reviewer were shown round 1&rsquo;s messages from channel history and treated them as new work. The mutator logged an imaginary second mutation of round 1&rsquo;s problem 1, and the board merged both rounds because both number their problems from 1.</dd>
+          <dt>Next step</dt><dd>Give every work item a unique run ID, and have worker agents ignore history from before they joined. I verified the true counts from each round&rsquo;s own log and the round 1 board.</dd>
+        </dl>
+      </div>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Direct messages aren&rsquo;t restricted.</strong> Any agent could still message another directly; only the prompt prevents it.</li>
+        <li><strong>One shared machine.</strong> The filesystem isn&rsquo;t isolated, so the reviewer is only asked not to read the mutator&rsquo;s private record.</li>
+        <li><strong>Small sample.</strong> Two rounds and eight problems show the process works, not a reliable catch rate. That needs many rounds and run IDs.</li>
+        <li><strong>The board depends on the reviewer.</strong> It updates only when the reviewer agent calls the board script; a small listener on the answer channels would remove that dependency.</li>
+      </ul>
+
+      <h2 id="learned">What I learned</h2>
+      <ul>
+        <li><strong>Put guarantees in the system, not the prompt.</strong> A permission the broker enforces can be tested and demonstrated; an instruction can only be hoped for.</li>
+        <li><strong>You can&rsquo;t measure a review without known errors.</strong> Having a red-team agent break problems at random, with a hidden record, turned &ldquo;the review seems good&rdquo; into a catch rate.</li>
+        <li><strong>Different checkers catch different failures.</strong> The verifier&rsquo;s code was what turned a vague &ldquo;this wording seems off&rdquo; into two concrete answers.</li>
+        <li><strong>State and history are where multi-agent systems break.</strong> The one real bug came from agents replaying old messages, the same reproducibility problem I chased in my <a href="algoverse-vla-research.html">robot-replay research</a>.</li>
+      </ul>
+
+      <div class="resource-row" style="margin-top:2rem;">
+        <a href="journals.html" class="btn btn-ghost">&larr; All Journals</a>
+      </div>
+    </section>
+
+  <footer class="footer">
+    <p>Troy &mdash; UC Berkeley &rsquo;27</p>
+    <div class="footer-links">
+      <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

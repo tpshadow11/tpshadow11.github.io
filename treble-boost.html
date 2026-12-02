@@ -26,7 +26,7 @@
       <div class="hero-text">
         <a href="projects.html" class="back-link">&larr; Back to Projects</a>
         <div class="hero-tag">EE 64 | Design Project</div>
-        <h1 class="hero-title">Treble Boost<br /><span class="accent">Effects Box.</span></h1>
+        <h1 class="hero-title">Treble Boost <span class="accent">Effects Box</span></h1>
         <p class="hero-sub">An op-amp guitar pedal that boosts mid/treble frequencies to drive an amp into a biting, distorted tone — hand-designed, SPICE-simulated, breadboarded, and measured on the bench.</p>
         <p class="headline-result"><b>Headline</b>Measured peak gain 22.4 dB &middot; &times;11 at 1 kHz on the bench &middot; hand calc, SPICE, and measurement compared side by side</p>
         <div class="project-meta">
@@ -36,8 +36,7 @@
           <span class="tech-pill">Breadboard</span>
         </div>
         <div class="resource-row" style="margin-top:1.5rem;">
-          <a href="https://docs.google.com/presentation/d/1sROkN7bljlpMy4rYip3h1Oju1jRy8p8fsC3tnfP3ldA/edit?usp=sharing" target="_blank" class="btn btn-primary">Full Presentation ↗</a>
-          <a href="assets/circuits/treble-boost.asc" download class="btn btn-ghost">Download LTSpice Schematic (.asc)</a>
+          <a href="assets/circuits/treble-boost.asc" download class="btn btn-primary">Download LTSpice Schematic (.asc)</a>
         </div>
       </div>
     </section>
@@ -49,6 +48,7 @@
         <a href="#approach">Approach</a>
         <a href="#results">Results</a>
         <a href="#what-broke">What didn't match</a>
+        <a href="#limitations">Limitations</a>
         <a href="#learned">What I learned</a>
       </nav>
 
@@ -77,46 +77,34 @@
         </div>
       </div>
 
-      <h3 class="sub-h">Schematic &amp; component values</h3>
-      <div class="shot-grid wide">
-        <figure class="shot">
-          <img src="assets/images/treble-boost/schematic.png" alt="LTSpice schematic of the treble boost op-amp circuit" loading="lazy" />
-          <figcaption>LTSpice schematic — non-inverting gain stage with HPF/LPF shaping and diode-protected supply rails.</figcaption>
-        </figure>
+      <h3 class="sub-h">Design specs</h3>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Item</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Topology</td><td>Non-inverting op-amp gain stage with a high-pass input filter and a low-pass feedback filter (bandpass)</td></tr>
+            <tr><td>Op-amp</td><td>LMC648x, simulated with the manufacturer's SPICE model</td></tr>
+            <tr><td>Supply</td><td>&plusmn;5 V</td></tr>
+            <tr><td>Gain control</td><td>Potentiometer in the feedback path, stepped in SPICE to see how the gain changes</td></tr>
+            <tr><td>Target response</td><td>Cut bass, boost the 300 Hz&ndash;15 kHz band, roll off above it</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <h3 class="sub-h">SPICE simulation</h3>
-      <div class="shot-grid wide">
-        <figure class="shot">
-          <img src="assets/images/treble-boost/spice-transient.png" alt="SPICE transient simulation at 1kHz showing gain above 10" loading="lazy" />
-          <figcaption>Transient response at 1 kHz (inside the treble-boost band) — output swings well above the input.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/images/treble-boost/spice-frequency.png" alt="SPICE AC analysis frequency response from 50Hz to 1MHz" loading="lazy" />
-          <figcaption>AC sweep, 50 Hz&ndash;1 MHz — bandpass shape peaking around 1&ndash;2 kHz.</figcaption>
-        </figure>
-      </div>
-
-      <h3 class="sub-h">Breadboard build</h3>
-      <div class="shot-grid wide">
-        <figure class="shot">
-          <img src="assets/images/treble-boost/breadboard.png" alt="Top-view photo of the breadboarded circuit" loading="lazy" />
-          <figcaption>Breadboarded circuit — short wire runs and bypass caps to keep AM-radio interference out.</figcaption>
-        </figure>
-      </div>
+      <h3 class="sub-h">Simulate, then build</h3>
+      <p>
+        I modeled the circuit in LTSpice and ran two checks before building anything: a transient run with a
+        100 mV, 1 kHz sine to confirm the gain inside the boost band, and an AC sweep to see the full bandpass
+        shape. I then built it on a breadboard with short wire runs and bypass capacitors to keep AM-radio
+        interference out.
+      </p>
 
       <h2 id="results">Results</h2>
-      <h3 class="sub-h">Bench measurements</h3>
-      <div class="shot-grid wide">
-        <figure class="shot">
-          <img src="assets/images/treble-boost/scope-1khz.png" alt="Oscilloscope measurement at 1kHz showing Vo/Vi gain of 11" loading="lazy" />
-          <figcaption>Oscilloscope at 1 kHz — measured V<sub>o</sub>/V<sub>i</sub> ≈ 11.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/images/treble-boost/network-analyzer.png" alt="Network analyzer frequency response with peak gain of 22.4dB" loading="lazy" />
-          <figcaption>Network analyzer sweep — measured peak gain of 22.4 dB.</figcaption>
-        </figure>
-      </div>
+      <h3 class="sub-h">How I measured it</h3>
+      <ul>
+        <li><strong>Oscilloscope at 1 kHz:</strong> compared output to input amplitude to get the gain directly (V<sub>o</sub>/V<sub>i</sub> &asymp; 11).</li>
+        <li><strong>Network analyzer sweep:</strong> 50 Hz to 1 MHz in 151 logarithmic steps, which gave the peak gain (22.4 dB) and both cutoff frequencies.</li>
+      </ul>
 
       <h3 class="sub-h">Designed vs. simulated vs. measured</h3>
       <div class="spec-table-wrap">
@@ -154,6 +142,13 @@
           <dt>Takeaway</dt><dd>The measured response still met the design goal: bass cut (gain 3 at 100 Hz), strong boost in the guitar's band (11 at 1 kHz, 22.4 dB peak), and roll-off above it.</dd>
         </dl>
       </div>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>One breadboard prototype.</strong> I measured a single build, so I can't say how much the response varies from part to part.</li>
+        <li><strong>Spot measurements.</strong> The oscilloscope gains are taken at three frequencies; the sweep is the only continuous measurement.</li>
+        <li><strong>First-order hand model.</strong> It ignores how the filter stages load each other, which is why its cutoffs were furthest from the bench.</li>
+      </ul>
 
       <h2 id="learned">What I learned</h2>
       <ul>

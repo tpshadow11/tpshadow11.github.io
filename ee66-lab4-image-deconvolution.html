@@ -93,6 +93,12 @@
           </figure>
         </div>
 
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Known blur type.</strong> The method assumes straight-line motion blur; only the angle was searched, over five candidates.</li>
+        <li><strong>Not a perfect recovery.</strong> The best result still has 11.7% relative error and visible grain, because regularization trades leftover noise against lost detail.</li>
+      </ul>
+
       <h2>What I learned</h2>
       <ul>
           <li><strong>Inverse problems can be ill-posed even when the math is exact.</strong> The direct inverse is the correct formula, and still the worst result here, because it divides by numbers near zero.</li>

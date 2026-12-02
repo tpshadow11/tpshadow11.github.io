@@ -75,16 +75,16 @@
             <tbody>
               <tr><td>Simulated noisy signals, 5&nbsp;m &times; 5&nbsp;m layout, target (1.20, 3.60)&nbsp;m, three noise levels</td><td>9</td><td>Worst error 1.2&nbsp;cm</td></tr>
               <tr><td>Real recording, microphone at the table's center (25, 30)&nbsp;cm</td><td>1</td><td>Estimated (25.0, 30.4)&nbsp;cm &middot; 0.4&nbsp;cm off</td></tr>
-              <tr><td>Lab test recording</td><td>1</td><td>Estimated (4.4, 36.4)&nbsp;cm (see figure)</td></tr>
+              <tr><td>Lab test recording</td><td>1</td><td>Estimated (4.4, 36.4)&nbsp;cm</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="shot-grid" style="grid-template-columns:minmax(0, 640px);">
-          <figure class="shot">
-            <img src="assets/images/ee66/lab2/location.png" alt="Lab table with six beacons marked and five colored lines from the linear equations intersecting at the estimated microphone position" loading="lazy" />
-            <figcaption>Each colored line is one linear equation from the system (one per speaker after beacon 0). They nearly meet at one point, and least squares picks the best compromise: the estimated microphone position, in meters.</figcaption>
-          </figure>
-        </div>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Resolution is capped by sampling.</strong> At 44.1&nbsp;kHz one sample is about 7.7&nbsp;mm of sound travel, so centimeter-level accuracy is near the limit of this setup.</li>
+        <li><strong>Few real-world trials.</strong> Most tests were simulated; I checked against a known position with one real recording.</li>
+      </ul>
 
       <h2>What I learned</h2>
       <ul>

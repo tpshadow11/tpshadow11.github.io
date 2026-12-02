@@ -81,16 +81,12 @@
           </table>
         </div>
         <p>The noise is severe: the audio is 16-bit, so its samples only reach about &plusmn;32,767, and the clips sound almost unrecognizable. Every noisy failure was <em>Viva La Vida</em> on a 20-second clip (1 of 5 matched; <em>Mr. Brightside</em> went 5 for 5). Those clips returned no matching hashes at all rather than the wrong song.</p>
-        <div class="shot-grid" style="grid-template-columns:1fr;">
-          <figure class="shot">
-            <img src="assets/images/ee66/lab1/spectrograms.jpg" alt="Spectrograms of Viva La Vida and Mr. Brightside over 60 seconds, frequency 0 to 24 kHz, colored by dB" loading="lazy" />
-            <figcaption>Spectrograms of both songs (4096-point windows, in dB). Each song has its own time&ndash;frequency texture, which is what the fingerprints are built from.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="assets/images/ee66/lab1/peaks.jpg" alt="Spectrogram of Viva La Vida with black dots marking the selected local peaks" loading="lazy" />
-            <figcaption>Constellation map for <em>Viva La Vida</em>: the 51&times;51 max filter and energy threshold reduce the spectrogram to a few hundred peaks (black dots), which become the fingerprints.</figcaption>
-          </figure>
-        </div>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Two-song database.</strong> I tested against <em>Viva La Vida</em> and <em>Mr. Brightside</em>, so this shows the method works, not how it scales to a large catalog.</li>
+        <li><strong>Short noisy clips of one song.</strong> A noisy 20-second clip of <em>Viva La Vida</em> matched only 1 of 5 times, because that song has fewer stored fingerprints (3,353 vs. 5,831).</li>
+      </ul>
 
       <h2>What I learned</h2>
       <ul>

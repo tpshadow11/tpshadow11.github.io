@@ -26,7 +26,7 @@
       <div class="hero-text">
         <a href="projects.html" class="back-link">&larr; Back to Projects</a>
         <div class="hero-tag">CS61B | Data Structures</div>
-        <h1 class="hero-title">Build Your<br /><span class="accent">Own World.</span></h1>
+        <h1 class="hero-title">Build Your <span class="accent">Own World</span></h1>
         <p class="hero-sub">A procedurally-generated 2D dungeon explorer written from scratch in Java — custom tile-rendering engine, seeded world generation, fog-of-war, and save/load persistence.</p>
         <p class="headline-result"><b>Headline</b>Every world reproducible from a single seed &middot; fog-of-war, save/load, and an English/Spanish HUD, all hand-written in Java</p>
         <div class="project-meta">
@@ -36,7 +36,7 @@
           <span class="tech-pill">File I/O</span>
         </div>
         <div class="resource-row" style="margin-top:1.5rem;">
-          <a href="https://github.com/Berkeley-CS61B-Student/sp26-proj5-g20" target="_blank" class="btn btn-primary">Source on GitHub ↗</a>
+          <a href="#gameplay-demo" class="btn btn-primary">Watch the gameplay demo &darr;</a>
         </div>
       </div>
     </section>
@@ -48,6 +48,7 @@
         <a href="#approach">Approach</a>
         <a href="#results">Results</a>
         <a href="#what-broke">What broke</a>
+        <a href="#limitations">Limitations</a>
         <a href="#learned">What I learned</a>
       </nav>
 
@@ -70,26 +71,35 @@
       <ul>
         <li><strong>Procedural dungeon generation</strong> — a seeded RNG places a random number of rectangular rooms, then carves L-shaped hallways to connect every room into a single traversable graph.</li>
         <li><strong>Real-time game loop</strong> — polls keyboard input every frame (WASD to move) and re-renders only what's changed, following the same input/update/render loop structure taught in the course's demo classes.</li>
-        <li><strong>Fog-of-war lighting</strong> — tiles outside a radius around the avatar (or not in line-of-sight) are hidden, toggled on/off with a keypress; see the two screenshots below of the same dungeon lit vs. dark.</li>
+        <li><strong>Fog-of-war lighting</strong> — tiles outside a radius around the avatar (or not in line-of-sight) are hidden, toggled on/off with a keypress; the screenshots below show the same world lit and dark.</li>
         <li><strong>Save &amp; load</strong> — serializes the world's seed, avatar position, and state to disk so a session can be resumed later.</li>
         <li><strong>English / Spanish HUD</strong> — the whole heads-up display can be toggled between languages on the fly.</li>
       </ul>
 
       <h2 id="results">Results</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--wrap">
+          <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Seeded generation</td><td>The same seed always rebuilds the same rooms, hallways and start position</td></tr>
+            <tr><td>Connected maps</td><td>Hallways join every room into one walkable map; seeds that broke this were re-run and fixed</td></tr>
+            <tr><td>Fog-of-war</td><td>Hides tiles outside a radius or line of sight around the avatar; toggled with a key</td></tr>
+            <tr><td>Save and load</td><td>Saves the seed, avatar position and state to disk so a session can be resumed</td></tr>
+            <tr><td>Bilingual HUD</td><td>Switches the on-screen text between English and Spanish while playing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3 class="sub-h" id="gameplay-demo">Gameplay demo</h3>
       <p>
         A real recording of the game running — seed entry, world generation, moving
         around with fog-of-war on, toggling full lighting, and the click-to-path
         indicator tracing a route to a clicked tile.
       </p>
-      <video class="demo-video" src="assets/video/byow-gameplay.mp4" poster="assets/images/byow/gameplay-poster.png" controls muted playsinline preload="metadata"></video>
+      <div class="demo-crop"><video class="demo-video" src="assets/video/byow-gameplay.mp4" poster="assets/images/byow/gameplay-poster.png" controls muted playsinline preload="metadata" aria-label="Gameplay recording of Build Your Own World"></video></div>
 
       <h3 class="sub-h">Screenshots</h3>
       <div class="shot-grid wide">
-        <figure class="shot">
-          <img src="assets/images/byow/main-menu.png" alt="BYOW title screen with New Game, Load Game, and Quit options" loading="lazy" />
-          <figcaption>Title screen — new game, load game, and a language toggle.</figcaption>
-        </figure>
         <figure class="shot">
           <img src="assets/images/byow/dungeon-lit.png" alt="Fully generated dungeon with rooms and hallways visible" loading="lazy" />
           <figcaption>A fully generated world: rooms + hallways carved from a single seed.</figcaption>
@@ -110,6 +120,11 @@
         </dl>
       </div>
 
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Tile graphics only.</strong> The course limits rendering to a basic tile drawer, so the world is drawn in text-style tiles with no sprites or animation.</li>
+      </ul>
+
       <h2 id="learned">What I learned</h2>
       <ul>
         <li><strong>Determinism makes randomness testable.</strong> Seeding every random choice turned "sometimes the map is broken" into a bug we could reproduce on demand. I used the same idea later to make robot-simulation replays reliable in my <a href="algoverse-vla-research.html">Algoverse research</a>.</li>
@@ -117,9 +132,7 @@
       </ul>
 
       <div class="note-box">
-        The repo lives under Berkeley's private <code>Berkeley-CS61B-Student</code> GitHub
-        org (course policy for academic-integrity reasons), so the link above will 404 for
-        anyone without course access — it's kept here as the canonical source location.
+        Built with a partner for CS 61B. The code is kept private in line with course academic-integrity policy.
       </div>
     </section>
   </main>

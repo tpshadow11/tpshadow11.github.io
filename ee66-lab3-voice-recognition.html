@@ -79,12 +79,12 @@
             </tbody>
           </table>
         </div>
-        <div class="shot-grid" style="grid-template-columns:minmax(0, 560px);">
-          <figure class="shot">
-            <img src="assets/images/ee66/lab3/pca-clusters.png" alt="3D scatter plot of test recordings in principal component space, forming four separate colored clusters with black X centroids" loading="lazy" />
-            <figcaption>Held-out test recordings projected onto the first three principal components. Each word forms its own cluster around its training centroid (&times;), which is why a nearest-centroid rule is enough.</figcaption>
-          </figure>
-        </div>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><strong>Small vocabulary.</strong> Four words and 48 held-out recordings. A perfect score here doesn&rsquo;t say how the method holds up with more words or new speakers.</li>
+        <li><strong>Most of the variance is still dropped.</strong> The top 3 components keep 80.4% of it, which was enough to separate these four words but may not be for words that sound more alike.</li>
+      </ul>
 
       <h2>What I learned</h2>
       <ul>
