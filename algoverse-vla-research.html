@@ -236,13 +236,6 @@
       </div>
       <p class="muted-note"><strong>Methods.</strong> Each pair is one captured OpenVLA-7B failure on LIBERO, replayed twice from the same snapshot and seed: once with the diagnosis in the prompt, once with the same extra step budget and no text. With no discordant pairs, McNemar&rsquo;s exact test has nothing to detect. A one-sided 95% Clopper-Pearson bound puts the rate at which feedback changes an outcome at about 3% or less (1 &minus; 0.05<sup>1/100</sup> &asymp; 2.95%), assuming pairs are independent. That bound covers the failures we captured under this prompt format, not task success in general. The result points future effort toward training-time methods.</p>
 
-      <h3 class="sub-h">Qualitative probe: can the action-tuned model still explain a failure?</h3>
-      <p>We gave the base vision-language model and the action-fine-tuned OpenVLA checkpoint the same frame and the same prompt. The base model wrote a coherent failure diagnosis; the fine-tuned checkpoint did not. This is a qualitative spot check, not a replication: we did not score coherence systematically. It is consistent with the catastrophic forgetting reported by Hancock et al. (ICLR 2025) and the &ldquo;linguistic blindness&rdquo; described by Zhang et al. (2026).</p>
-      <div class="quote-compare" style="max-width:780px;margin-bottom:1.5rem;">
-        <div><span>Base VLM</span>Correctly explains that the robot missed the bowl because the gripper was misaligned.</div>
-        <div><span>After action fine-tuning</span>No coherent text, even with action tokens banned and a minimum length enforced.</div>
-      </div>
-
       <h2 id="what-broke">Other things that broke, and how I fixed them</h2>
 
       <div class="broke">
