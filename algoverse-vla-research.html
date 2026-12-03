@@ -236,6 +236,18 @@
       </div>
       <p class="muted-note"><strong>Methods.</strong> Each pair is one captured OpenVLA-7B failure on LIBERO, replayed twice from the same snapshot and seed: once with the diagnosis in the prompt, once with the same extra step budget and no text. With no discordant pairs, McNemar&rsquo;s exact test has nothing to detect. A one-sided 95% Clopper-Pearson bound puts the rate at which feedback changes an outcome at about 3% or less (1 &minus; 0.05<sup>1/100</sup> &asymp; 2.95%), assuming pairs are independent. That bound covers the failures we captured under this prompt format, not task success in general. The result points future effort toward training-time methods.</p>
 
+      <h3 class="sub-h">One failure and its retry</h3>
+      <div class="shot-grid retry-pair">
+        <figure class="shot">
+          <video src="assets/video/libero-retry-ep36-fail.mp4" poster="assets/images/algoverse/libero-retry-ep36-fail-poster.png" autoplay loop muted playsinline controls preload="metadata" aria-label="OpenVLA attempt that fails to place the black bowl on the plate"></video>
+          <figcaption><strong>Attempt: failed.</strong> OpenVLA-7B on LIBERO-Spatial, &ldquo;pick up the black bowl between the plate and the ramekin and place it on the plate.&rdquo;</figcaption>
+        </figure>
+        <figure class="shot">
+          <video src="assets/video/libero-retry-ep37-success.mp4" poster="assets/images/algoverse/libero-retry-ep37-success-poster.png" autoplay loop muted playsinline controls preload="metadata" aria-label="Retry from the same starting state that places the bowl on the plate"></video>
+          <figcaption><strong>Retry from the same starting state: succeeded.</strong> Retries like this one succeeded just as often without feedback, so this clip shows what a retry looks like, not an effect of the feedback.</figcaption>
+        </figure>
+      </div>
+
       <h2 id="what-broke">Other things that broke, and how I fixed them</h2>
 
       <div class="broke">
