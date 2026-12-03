@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Journals — Troy</title>
+  <title>Research Notes — Troy</title>
   <meta name="description" content="Research and engineering write-ups by Troy Pham across AI, machine learning, robotics, and electrical engineering." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +16,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="journals.html" class="active">Journals</a></li>
+      <li><a href="journals.html" class="active">Research Notes</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,165 +25,70 @@
   <main>
     <section class="hero hero--short">
       <div class="hero-text">
-        <div class="hero-tag">Research &amp; Project Notes</div>
-        <h1 class="hero-title">Research <span class="accent">Journals</span></h1>
+        <div class="hero-tag">Questions &amp; findings</div>
+        <h1 class="hero-title">Research <span class="accent">Notes</span></h1>
+        <p class="hero-sub">One question per note, the finding in a few sentences, and who owned the work. Methods, tables, and limitations are on each linked page.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="journal-intro">
-        <p class="lead">Longer write-ups of research and engineering work across AI, machine learning, robotics, and electrical engineering.</p>
-        <p>Each entry covers the question, the system I built to answer it, how it was measured, and what I took away from it.</p>
-      </div>
-
-      <h2 class="section-label">Research Logs</h2>
-
-      <article class="journal-entry">
+      <article class="journal-entry note">
         <div class="journal-when">
           <strong>Summer 2026</strong>
-          Algoverse AI Research AI Researcher
+          <span class="note-owner ai">Team research &middot; Algoverse AI</span>
         </div>
         <div>
-          <div class="card-tag ai">AI | Robotics | ML</div>
-          <h3><a href="algoverse-vla-research.html">Language feedback for robot policies: evaluating self-correction in Vision-Language-Action models</a></h3>
-          <p>Built a GPU evaluation harness on Modal for the 7B-parameter OpenVLA robot policy on the LIBERO manipulation benchmark. It captures failed episodes, replays each one deterministically, and runs a matched-pair test of whether simulator-grounded language feedback helps the robot recover. I also benchmarked five VLA architectures and LoRA-fine-tuned OpenVLA on reflection data.</p>
-          <div class="card-footer">
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">OpenVLA-7B</span>
-            <span class="tech-pill">LIBERO / MuJoCo</span>
-            <span class="tech-pill">Modal GPUs</span>
-            <span class="tech-pill">LoRA</span>
-            <a href="algoverse-vla-research.html" class="card-link">Why did the same robot failure disappear on replay? &rarr;</a>
-          </div>
+          <h3><a href="algoverse-vla-research.html">Why did the same robot failure disappear on replay?</a></h3>
+          <p>Replayed OpenVLA failures failed again only about half the time, because the evaluation never reset PyTorch&rsquo;s random state and skipped episodes changed NumPy&rsquo;s. After I reseeded both per episode, 30 of 33 failures recurred. With that fixed, language feedback and control gave identical outcomes in all 100 matched pairs.</p>
+          <a href="algoverse-vla-research.html" class="card-link">Read the note &rarr;</a>
         </div>
       </article>
 
-      <article class="journal-entry">
-        <div class="journal-when">
-          <strong>Fall 2026</strong>
-          Independent Project<br />Robot Learning
-        </div>
-        <div>
-          <div class="card-tag ai">AI | Robotics | ML</div>
-          <h3><a href="residual-policy.html">Residual policy learning: correcting a frozen robot policy with bounded offline RL</a></h3>
-          <p>Trained a behavior-cloning backbone on robomimic's Lift task (73.3% success), instrumented its rollouts to trace failures to the last ~3 cm of approach and the grasp timing, then designed a bounded TD3+BC residual policy and a data-derived per-dimension safety shield around it.</p>
-          <div class="card-footer">
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">robomimic</span>
-            <span class="tech-pill">robosuite / MuJoCo</span>
-            <span class="tech-pill">TD3+BC</span>
-            <a href="residual-policy.html" class="card-link">Where does the baseline policy miss its grasps? &rarr;</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="section">
-      <h2 class="section-label">Project Logs</h2>
-
-      <article class="journal-entry">
+      <article class="journal-entry note">
         <div class="journal-when">
           <strong>Nov 2026</strong>
-          Independent Project<br />Multi-Agent AI
+          <span class="note-owner ai">Independent experiment</span>
         </div>
         <div>
-          <div class="card-tag ai">AI | Multi-Agent Systems</div>
-          <h3><a href="bmt-testsolving.html">BMT Testsolving Room: six AI agents that write, sabotage, solve, and review math problems</a></h3>
-          <p>A multi-agent system on Cotal that testsolves competition problems the way a math tournament does. A red-team agent secretly breaks 40% of first drafts so the review can be measured, and permissions enforced by the broker keep answer keys away from the solvers.</p>
-          <div class="card-footer">
-            <span class="tech-pill">Claude</span>
-            <span class="tech-pill">Cotal</span>
-            <span class="tech-pill">Python</span>
-            <a href="bmt-testsolving.html" class="card-link">How do you measure whether a review catches mistakes? &rarr;</a>
-          </div>
+          <h3><a href="residual-policy.html">Where does a grasping policy miss the cube?</a></h3>
+          <p>My behavior-cloning policy failed 8 of 30 lifts. The failures came within 2.9 cm of the cube on average, then stalled or closed the gripper late: a precision and timing problem, not a reaching problem.<span class="note-status">Residual evaluation in progress.</span></p>
+          <a href="residual-policy.html" class="card-link">Read the note &rarr;</a>
         </div>
       </article>
 
-      <article class="journal-entry">
+      <article class="journal-entry note">
         <div class="journal-when">
           <strong>Nov 2026</strong>
-          #BuildHybridAI 2026<br />Hackathon Project
+          <span class="note-owner ai">Independent experiment</span>
         </div>
         <div>
-          <div class="card-tag sw">Software | AI</div>
-          <h3><a href="loglens.html">LogLens: private, offline AI that reads robot and error logs</a></h3>
-          <p>A web app that triages an error log with Gemini Nano on your own device and uses the cloud only after you approve the exact text. A rebuilt evidence selector keeps the real failure at the end of a 183-line noisy log from being crowded out by repeated warnings.</p>
-          <div class="card-footer">
-            <span class="tech-pill">TypeScript</span>
-            <span class="tech-pill">Firebase AI Logic</span>
-            <span class="tech-pill">Gemini Nano</span>
-            <a href="loglens.html" class="card-link">How does the real error survive 180 noisy warnings? &rarr;</a>
-          </div>
+          <h3><a href="bmt-testsolving.html">Can blind reviewers catch deliberately broken math problems?</a></h3>
+          <p>A red-team agent planted 4 defects across 8 competition problems. Two blind solvers and a code-checking verifier caught all 4 in this evaluation, and surfaced one real ambiguity nobody planted.</p>
+          <a href="bmt-testsolving.html" class="card-link">Read the note &rarr;</a>
         </div>
       </article>
 
-      <article class="journal-entry">
+      <article class="journal-entry note">
         <div class="journal-when">
-          <strong>Summer 2026</strong>
-          CS 188 | Project Series
+          <strong>Nov 2026</strong>
+          <span class="note-owner sw">Hackathon</span>
         </div>
         <div>
-          <div class="card-tag ai">AI | Machine Learning</div>
-          <h3><a href="cs188-projects.html">CS 188 Projects: search, game playing, reinforcement learning, probabilistic tracking, and neural networks</a></h3>
-          <p>Five AI techniques built into Pacman agents and measured: A* with admissible heuristics, alpha-beta and expectimax, value iteration and Q-learning, HMM and particle-filter tracking, and neural networks written without a framework.</p>
-          <div class="card-footer">
-            <span class="tech-pill">A*</span>
-            <span class="tech-pill">Q-Learning</span>
-            <span class="tech-pill">Neural Nets</span>
-            <a href="cs188-projects.html" class="card-link">How much did each AI technique actually help? &rarr;</a>
-          </div>
+          <h3><a href="loglens.html">How does the real error survive 180 noisy warnings?</a></h3>
+          <p>On-device models have small context windows, and repeated warnings can bury the line that explains a failure. I built a fixed-priority evidence packet (severity counts, every distinct error, the end of the run, then collapsed warnings) so the two decisive lines of a 183-line sample log still reach the model.</p>
+          <a href="loglens.html" class="card-link">Read the note &rarr;</a>
         </div>
       </article>
 
-      <article class="journal-entry">
-        <div class="journal-when">
-          <strong>Fall 2026</strong>
-          EE 66 | Lab Series
-        </div>
-        <div>
-          <div class="card-tag ee">Signals | Imaging</div>
-          <h3><a href="ee66-labs.html">EE 66 Labs: Shazam, acoustic positioning, voice recognition, deblurring, and MRI/CT</a></h3>
-          <p>Five systems built from the course's linear algebra and signal processing: a song identifier, a one-microphone positioning system, an SVD voice classifier, a motion-blur remover, and reduced-measurement MRI and CT reconstruction.</p>
-          <div class="card-footer">
-            <span class="tech-pill">FFT</span>
-            <span class="tech-pill">Least Squares</span>
-            <span class="tech-pill">SVD / PCA</span>
-            <a href="ee66-labs.html" class="card-link">How do you name a song from a 20-second clip? &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="journal-entry">
+      <article class="journal-entry note">
         <div class="journal-when">
           <strong>2026</strong>
-          EE 64 | Design Project
+          <span class="note-owner ee">Coursework &middot; EE 64</span>
         </div>
         <div>
-          <div class="card-tag ee">Electrical Engineering</div>
-          <h3><a href="treble-boost.html">Treble Boost Effects Box</a></h3>
-          <p>An op-amp bandpass circuit for guitar. I designed it by hand, simulated it in SPICE, built it on a breadboard, and measured it on the bench.</p>
-          <div class="card-footer">
-            <span class="tech-pill">LTSpice</span>
-            <span class="tech-pill">Op-Amp Design</span>
-            <a href="treble-boost.html" class="card-link">Why did the measured gain differ from the design? &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="journal-entry">
-        <div class="journal-when">
-          <strong>Spring 2026</strong>
-          CS 61B | Data Structures
-        </div>
-        <div>
-          <div class="card-tag sw">Software</div>
-          <h3><a href="byow.html">Build Your Own World</a></h3>
-          <p>A procedurally generated 2D world engine in Java, built on seeded generation, a real-time render loop, and save/load persistence.</p>
-          <div class="card-footer">
-            <span class="tech-pill">Java</span>
-            <span class="tech-pill">Procedural Generation</span>
-            <a href="byow.html" class="card-link">How does one seed rebuild the exact same world? &rarr;</a>
-          </div>
+          <h3><a href="treble-boost.html">Why did my circuit measure below its simulation?</a></h3>
+          <p>My treble boost peaked at 22.4 dB on the network analyzer, versus 26.6 dB in SPICE. The write-up traces where the bench and the model diverge.</p>
+          <a href="treble-boost.html" class="card-link">Read the note &rarr;</a>
         </div>
       </article>
     </section>
@@ -195,8 +100,6 @@
       <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
       <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     </div>
   </footer>
 

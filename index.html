@@ -15,7 +15,7 @@
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="journals.html">Journals</a></li>
+      <li><a href="journals.html">Research Notes</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -27,78 +27,63 @@
         <div class="hero-tag">Based in Berkeley, CA</div>
         <h1 class="hero-title hero-title--name">Troy Pham</h1>
         <p class="hero-lead">I like figuring out why robots fail.</p>
-        <p class="hero-intro">I study Applied Mathematics at UC Berkeley. I build tools that replay robot failures, test whether a fix helps, and measure what changes. I&rsquo;m looking for early-career roles in robotics software, simulation, and applied ML.</p>
-        <p class="hero-focus">AI &amp; Machine Learning | Robotics | Electrical Engineering | Data Science</p>
+        <p class="hero-intro">I&rsquo;m an Applied Mathematics student at UC Berkeley. I build simulation tools to replay failures, trace what went wrong, and test whether a fix helps. I&rsquo;m looking for early-career roles in robotics software and applied ML.</p>
         <div class="hero-cta">
-          <a href="algoverse-vla-research.html#what-broke" class="btn btn-primary">Inspect the replay experiment &rarr;</a>
+          <a href="algoverse-vla-research.html" class="btn btn-primary">Read the replay study &rarr;</a>
           <a href="resume.html" class="btn btn-ghost">R&eacute;sum&eacute;</a>
         </div>
         <div class="social-row">
           <a href="mailto:troyluanpham@gmail.com" class="social-icon" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
           <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
           <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-          <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-          <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
         </div>
       </div>
       <figure class="hero-figure">
-        <svg class="thumb-svg" viewBox="0 0 420 352" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="th-replay-t"><title id="th-replay-t">Replay experiment: capture a failed episode, replay it with the same seed and no feedback, check whether it fails the same way. Before my seeding fix about half reproduced; after it, 30 of 33.</title>
-<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#535c59"/></marker></defs>
-<text x="16" y="30" font-size="11" fill="#535c59" font-weight="600" text-anchor="start" letter-spacing="1.4">HOW A FAILURE IS TESTED</text>
-<rect x="16" y="44" width="116" height="60" rx="8" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="28" y="68" font-size="13" fill="#222522" font-weight="700" text-anchor="start" >Capture</text>
-<text x="28" y="88" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >a failed episode</text>
-<line x1="134" y1="74" x2="150" y2="74" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar1)"/>
-<rect x="152" y="44" width="116" height="60" rx="8" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="164" y="68" font-size="13" fill="#222522" font-weight="700" text-anchor="start" >Replay it</text>
-<text x="164" y="88" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >same seed, no hints</text>
-<line x1="270" y1="74" x2="286" y2="74" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar1)"/>
-<rect x="288" y="44" width="116" height="60" rx="8" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="300" y="68" font-size="13" fill="#222522" font-weight="700" text-anchor="start" >Check</text>
-<text x="300" y="88" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >same failure again?</text>
-<line x1="16" y1="128" x2="404" y2="128" stroke="#d8d5cc"/>
-<text x="16" y="156" font-size="12" fill="#535c59" font-weight="400" text-anchor="start" >Before my fix</text>
-<text x="16" y="196" font-size="36" fill="#8a918d" font-weight="800" text-anchor="start" letter-spacing="-1">~50%</text>
-<text x="200" y="156" font-size="12" fill="#535c59" font-weight="400" text-anchor="start" >After my seeding fix</text>
-<text x="200" y="196" font-size="36" fill="#222522" font-weight="800" text-anchor="start" letter-spacing="-1">30/33</text>
-<text x="16" y="214" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >of replays matched</text>
-<text x="200" y="214" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >failures reproduced on replay</text>
-<circle cx="26" cy="244" r="7.5" fill="#222522"/>
-<circle cx="50" cy="244" r="7.5" fill="#222522"/>
-<circle cx="74" cy="244" r="7.5" fill="#222522"/>
-<circle cx="98" cy="244" r="7.5" fill="#222522"/>
-<circle cx="122" cy="244" r="7.5" fill="#222522"/>
-<circle cx="146" cy="244" r="7.5" fill="#222522"/>
-<circle cx="170" cy="244" r="7.5" fill="#222522"/>
-<circle cx="194" cy="244" r="7.5" fill="#222522"/>
-<circle cx="218" cy="244" r="7.5" fill="#222522"/>
-<circle cx="242" cy="244" r="7.5" fill="#222522"/>
-<circle cx="266" cy="244" r="7.5" fill="#222522"/>
-<circle cx="26" cy="268" r="7.5" fill="#222522"/>
-<circle cx="50" cy="268" r="7.5" fill="#222522"/>
-<circle cx="74" cy="268" r="7.5" fill="#222522"/>
-<circle cx="98" cy="268" r="7.5" fill="#222522"/>
-<circle cx="122" cy="268" r="7.5" fill="#222522"/>
-<circle cx="146" cy="268" r="7.5" fill="#222522"/>
-<circle cx="170" cy="268" r="7.5" fill="#222522"/>
-<circle cx="194" cy="268" r="7.5" fill="#222522"/>
-<circle cx="218" cy="268" r="7.5" fill="#222522"/>
-<circle cx="242" cy="268" r="7.5" fill="#222522"/>
-<circle cx="266" cy="268" r="7.5" fill="#222522"/>
-<circle cx="26" cy="292" r="7.5" fill="#222522"/>
-<circle cx="50" cy="292" r="7.5" fill="#222522"/>
-<circle cx="74" cy="292" r="7.5" fill="#222522"/>
-<circle cx="98" cy="292" r="7.5" fill="#222522"/>
-<circle cx="122" cy="292" r="7.5" fill="#222522"/>
-<circle cx="146" cy="292" r="7.5" fill="#222522"/>
-<circle cx="170" cy="292" r="7.5" fill="#222522"/>
-<circle cx="194" cy="292" r="7.5" fill="#222522"/>
-<circle cx="218" cy="292" r="6.75" fill="none" stroke="#535c59" stroke-width="1.5"/>
-<circle cx="242" cy="292" r="6.75" fill="none" stroke="#535c59" stroke-width="1.5"/>
-<circle cx="266" cy="292" r="6.75" fill="none" stroke="#535c59" stroke-width="1.5"/>
-<text x="16" y="330" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >Each dot is one failed episode, replayed. Filled: it failed the same way again.</text>
+        <svg class="thumb-svg" viewBox="0 0 420 236" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="th-replay-t"><title id="th-replay-t">Captured failures replayed from the same simulator snapshot and seed, with no feedback. Before my seeding fix about half failed again; after it, 30 of 33 failed again.</title>
+<text x="16" y="22" font-size="11" fill="#535c59" font-weight="600" letter-spacing="1.4">REPLAYING 33 CAPTURED FAILURES, NO FEEDBACK</text>
+<text x="300" y="62" font-size="12" fill="#535c59">Before my fix</text>
+<text x="300" y="88" font-size="24" fill="#8a918d" font-weight="800" letter-spacing="-0.5">~50%</text>
+<text x="300" y="112" font-size="12" fill="#535c59">After my fix</text>
+<text x="300" y="140" font-size="24" fill="#222522" font-weight="800" letter-spacing="-0.5">30/33</text>
+<text x="16" y="56" font-size="12" fill="#222522" font-weight="700">After the seeding fix</text>
+<circle cx="26" cy="84" r="7.5" fill="#222522"/>
+<circle cx="50" cy="84" r="7.5" fill="#222522"/>
+<circle cx="74" cy="84" r="7.5" fill="#222522"/>
+<circle cx="98" cy="84" r="7.5" fill="#222522"/>
+<circle cx="122" cy="84" r="7.5" fill="#222522"/>
+<circle cx="146" cy="84" r="7.5" fill="#222522"/>
+<circle cx="170" cy="84" r="7.5" fill="#222522"/>
+<circle cx="194" cy="84" r="7.5" fill="#222522"/>
+<circle cx="218" cy="84" r="7.5" fill="#222522"/>
+<circle cx="242" cy="84" r="7.5" fill="#222522"/>
+<circle cx="266" cy="84" r="7.5" fill="#222522"/>
+<circle cx="26" cy="108" r="7.5" fill="#222522"/>
+<circle cx="50" cy="108" r="7.5" fill="#222522"/>
+<circle cx="74" cy="108" r="7.5" fill="#222522"/>
+<circle cx="98" cy="108" r="7.5" fill="#222522"/>
+<circle cx="122" cy="108" r="7.5" fill="#222522"/>
+<circle cx="146" cy="108" r="7.5" fill="#222522"/>
+<circle cx="170" cy="108" r="7.5" fill="#222522"/>
+<circle cx="194" cy="108" r="7.5" fill="#222522"/>
+<circle cx="218" cy="108" r="7.5" fill="#222522"/>
+<circle cx="242" cy="108" r="7.5" fill="#222522"/>
+<circle cx="266" cy="108" r="7.5" fill="#222522"/>
+<circle cx="26" cy="132" r="7.5" fill="#222522"/>
+<circle cx="50" cy="132" r="7.5" fill="#222522"/>
+<circle cx="74" cy="132" r="7.5" fill="#222522"/>
+<circle cx="98" cy="132" r="7.5" fill="#222522"/>
+<circle cx="122" cy="132" r="7.5" fill="#222522"/>
+<circle cx="146" cy="132" r="7.5" fill="#222522"/>
+<circle cx="170" cy="132" r="7.5" fill="#222522"/>
+<circle cx="194" cy="132" r="7.5" fill="#222522"/>
+<circle cx="218" cy="132" r="6.75" fill="none" stroke="#b64226" stroke-width="1.5"/>
+<circle cx="242" cy="132" r="6.75" fill="none" stroke="#b64226" stroke-width="1.5"/>
+<circle cx="266" cy="132" r="6.75" fill="none" stroke="#b64226" stroke-width="1.5"/>
+<line x1="16" y1="164" x2="404" y2="164" stroke="#d8d5cc"/>
+<text x="16" y="188" font-size="12.5" fill="#222522" font-weight="600">30 of 33 replays failed again.</text>
+<text x="16" y="208" font-size="11" fill="#535c59">Filled: failed again. Open: succeeded on replay with nothing changed.</text>
 </svg>
-        <figcaption>Algoverse AI research on OpenVLA-7B in the LIBERO simulator. Replays reproduced only about half of failures, so many &ldquo;recoveries&rdquo; were just noise. I traced it to how the harness seeded randomness. <a href="algoverse-vla-research.html#what-broke">How I found it &rarr;</a></figcaption>
+        <figcaption><strong>Algoverse research, OpenVLA-7B in LIBERO.</strong> Before my fix, about half of replayed failures &ldquo;recovered&rdquo; on their own, which would have looked like a working fix. I traced it to how the evaluation seeded randomness. <a href="algoverse-vla-research.html#replay">How I found it &rarr;</a></figcaption>
       </figure>
     </section>
 
@@ -106,6 +91,21 @@
       <h2 class="section-label">Featured work</h2>
       <div class="feature-pair">
         <article class="feature">
+          <div class="feature-kicker">Independent experiment &middot; Robot learning &middot; Nov 2026</div>
+          <h3><a href="residual-policy.html">Residual Policy Learning: where a grasping policy misses the cube</a></h3>
+          <p>My behavior-cloning policy failed 8 of 30 lifts. Instrumenting every rollout showed the misses happen in the last few centimeters and the grasp timing, so I built a bounded residual correction aimed at exactly that. Residual evaluation in progress.</p>
+          <figure class="feature-frames">
+            <img src="assets/images/residual/lift-sequence.png" alt="Three simulator frames of a Panda arm: start above the red cube, final approach, and gripper closing on the cube" width="768" height="256" loading="lazy" />
+            <figcaption><span>Reach</span><span>Final approach: where the 8 failures stalled</span><span>Grasp</span></figcaption>
+          </figure>
+          <div class="feature-links">
+            <a href="residual-policy.html#failures">See the grasp failures &rarr;</a>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-kicker">Hackathon &middot; Applied AI software &middot; Nov 2026</div>
+          <h3><a href="loglens.html">LogLens: the real error survives 180 noisy warnings</a></h3>
+          <p>A private log reader that runs Gemini Nano on your laptop. I rebuilt how it picks evidence, so on a 183-line sample robot log the two lines that explain the failure still reach the model.</p>
           <figure><svg class="thumb-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="th-ll-t"><title id="th-ll-t">LogLens evidence selection: a 183-line log whose decisive lines are the last two is reduced to a short packet of severity counts, every distinct fatal and error, the end of the run, and collapsed warnings. It runs on-device first and uses the cloud only with consent.</title>
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#535c59"/></marker></defs>
 <text x="16" y="28" font-size="11" fill="#535c59" font-weight="600" text-anchor="start" letter-spacing="1.4">183-LINE LOG</text>
@@ -149,71 +149,24 @@
 <text x="399" y="231" font-size="10.5" fill="#535c59" font-weight="500" text-anchor="middle" >Cloud with consent</text>
 <text x="224" y="276" font-size="11" fill="#535c59" font-weight="400" text-anchor="start" >Fixed priority: noise can&#8217;t push out an error.</text>
 </svg></figure>
-          <div class="feature-kicker">Software | Applied AI &middot; Hackathon</div>
-          <h3><a href="loglens.html">LogLens: the real error survives 180 noisy warnings</a></h3>
-          <p>A private log reader that runs Gemini Nano on your own laptop. I rebuilt how it picks evidence, so on a 183-line robot log the two lines that explain the failure, a missing route file and the cancelled mission, still reach the model. It runs on-device first and only sends text to the cloud after you approve it.</p>
           <div class="feature-links">
-            <a href="loglens.html#approach">How evidence selection works &rarr;</a>
             <a href="https://loglens-e7f60.web.app" target="_blank" rel="noopener">Try LogLens &nearr;</a>
-          </div>
-        </article>
-        <article class="feature">
-          <figure><svg class="thumb-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="th-tb-t"><title id="th-tb-t">Treble boost signal chain: guitar, high-pass filter, op-amp gain, low-pass filter, amp. Gain from SPICE versus measured on the bench: 100 Hz 10.5 vs 3, 1 kHz 21.1 vs 11, 20 kHz 16.5 vs 7.</title>
-<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#535c59"/></marker></defs>
-<text x="16" y="28" font-size="11" fill="#535c59" font-weight="600" text-anchor="start" letter-spacing="1.4">SIGNAL CHAIN</text>
-<rect x="16" y="40" width="80" height="34" rx="7" fill="#ffffff" stroke="#d8d5cc"/>
-<text x="56" y="61" font-size="11" fill="#222522" font-weight="500" text-anchor="middle" >Guitar</text>
-<line x1="97" y1="57" x2="107" y2="57" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar3)"/>
-<rect x="108" y="40" width="80" height="34" rx="7" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="148" y="61" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >High-pass</text>
-<line x1="189" y1="57" x2="199" y2="57" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar3)"/>
-<rect x="200" y="40" width="80" height="34" rx="7" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="240" y="61" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >Op-amp gain</text>
-<line x1="281" y1="57" x2="291" y2="57" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar3)"/>
-<rect x="292" y="40" width="80" height="34" rx="7" fill="#f0eee8" stroke="#d8d5cc"/>
-<text x="332" y="61" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >Low-pass</text>
-<line x1="373" y1="57" x2="383" y2="57" stroke="#535c59" stroke-width="1.5" marker-end="url(#ar3)"/>
-<rect x="384" y="40" width="80" height="34" rx="7" fill="#ffffff" stroke="#d8d5cc"/>
-<text x="424" y="61" font-size="11" fill="#222522" font-weight="500" text-anchor="middle" >Amp</text>
-<text x="16" y="112" font-size="11" fill="#535c59" font-weight="600" text-anchor="start" letter-spacing="1.4">GAIN AT THREE FREQUENCIES</text>
-<rect x="310" y="102" width="10" height="10" rx="2" fill="#cfcbc0"/>
-<text x="325" y="111" font-size="10.5" fill="#535c59" font-weight="400" text-anchor="start" >SPICE</text>
-<rect x="372" y="102" width="10" height="10" rx="2" fill="#222522"/>
-<text x="387" y="111" font-size="10.5" fill="#535c59" font-weight="400" text-anchor="start" >Measured</text>
-<line x1="16" y1="262" x2="464" y2="262" stroke="#d8d5cc"/>
-<rect x="58" y="207.1" width="36" height="54.9" rx="3" fill="#cfcbc0"/>
-<text x="76" y="201.1303935514462" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >10.5</text>
-<rect x="98" y="246.4" width="36" height="15.6" rx="3" fill="#222522"/>
-<text x="116" y="240.35277382645805" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >3</text>
-<text x="96" y="280" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >100 Hz</text>
-<rect x="202" y="152.0" width="36" height="110.0" rx="3" fill="#cfcbc0"/>
-<text x="220" y="146.0" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >21.1</text>
-<rect x="242" y="204.6" width="36" height="57.4" rx="3" fill="#222522"/>
-<text x="260" y="198.62683736367947" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >11</text>
-<text x="240" y="280" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >1 kHz</text>
-<rect x="346" y="175.9" width="36" height="86.1" rx="3" fill="#cfcbc0"/>
-<text x="364" y="169.8880986249407" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >16.5</text>
-<rect x="386" y="225.5" width="36" height="36.5" rx="3" fill="#222522"/>
-<text x="404" y="219.48980559506876" font-size="11" fill="#222522" font-weight="700" text-anchor="middle" >7</text>
-<text x="384" y="280" font-size="11" fill="#535c59" font-weight="500" text-anchor="middle" >20 kHz</text>
-</svg></figure>
-          <div class="feature-kicker">Electrical Engineering &middot; EE 64</div>
-          <h3><a href="treble-boost.html">Treble boost: a 22.4 dB peak, measured on the bench</a></h3>
-          <p>An op-amp bandpass circuit that pushes a guitar's mids and treble into an amp. I designed it by hand, simulated it in SPICE, built it on a breadboard, measured it with an oscilloscope and a network analyzer, and traced why the bench came in below simulation.</p>
-          <div class="feature-links">
-            <a href="treble-boost.html#what-broke">Why the measurement differed &rarr;</a>
           </div>
         </article>
       </div>
 
-      <h2 class="section-label">More work</h2>
+      <h2 class="section-label">Also</h2>
       <ul class="work-rows">
-        <li><a href="residual-policy.html"><span class="w-title">Residual Policy Learning</span><span class="w-result">Baseline grasp success 22/30 &middot; residual + shield 1.83 ms p99</span><span class="w-go">Read &rarr;</span></a></li>
-        <li><a href="bmt-testsolving.html"><span class="w-title">BMT Testsolving Room</span><span class="w-result">Six AI agents review math problems &middot; 4/4 planted defects caught</span><span class="w-go">Read &rarr;</span></a></li>
-        <li><a href="about.html#experience"><span class="w-title">Autonomous Underwater Vehicle</span><span class="w-result">KiCad power-distribution and safety boards &middot; Internal VP</span><span class="w-go">Experience &rarr;</span></a></li>
-        <li><a href="cs188-projects.html"><span class="w-title">CS 188 AI Projects</span><span class="w-result">A* with 75% fewer nodes &middot; 97.5% on MNIST without a framework</span><span class="w-go">Read &rarr;</span></a></li>
-        <li><a href="ee66-labs.html"><span class="w-title">EE 66 Signals Labs</span><span class="w-result">Song ID, acoustic positioning, voice recognition, deblurring, MRI/CT</span><span class="w-go">Read &rarr;</span></a></li>
-        <li><a href="byow.html#gameplay-demo"><span class="w-title">Build Your Own World</span><span class="w-result">Every world reproducible from one seed &middot; gameplay video</span><span class="w-go">Watch &rarr;</span></a></li>
+        <li><a href="bmt-testsolving.html"><span class="w-title">BMT Testsolving Room<span class="w-tag">Independent</span></span><span class="w-result">Can blind AI reviewers catch deliberately broken math problems? 4/4 planted defects caught in this evaluation.</span><span class="w-go">Read &rarr;</span></a></li>
+        <li><a href="about.html#experience"><span class="w-title">Underwater Robotics at Berkeley<span class="w-tag">Club &middot; Internal VP</span></span><span class="w-result">KiCad schematics for the AUV&rsquo;s power-distribution and safety boards; behavior-tree control logic.</span><span class="w-go">Experience &rarr;</span></a></li>
+      </ul>
+
+      <h2 class="section-label section-label--spaced">Selected coursework</h2>
+      <ul class="work-rows">
+        <li><a href="treble-boost.html"><span class="w-title">Treble Boost<span class="w-tag">EE 64</span></span><span class="w-result">Designed, simulated, breadboarded, and bench-measured an op-amp guitar boost, then traced why it measured below SPICE.</span><span class="w-go">Read &rarr;</span></a></li>
+        <li><a href="cs188-projects.html"><span class="w-title">CS 188 AI Projects<span class="w-tag">CS 188</span></span><span class="w-result">My A* heuristic expanded 4,137 nodes vs. UCS&rsquo;s 16,688 for the same 60-step optimal path; neural nets without a framework.</span><span class="w-go">Read &rarr;</span></a></li>
+        <li><a href="ee66-labs.html"><span class="w-title">EE 66 Signals Labs<span class="w-tag">EE 66</span></span><span class="w-result">Song ID, acoustic positioning, voice recognition, image deblurring, MRI/CT reconstruction.</span><span class="w-go">Read &rarr;</span></a></li>
+        <li><a href="byow.html#gameplay-demo"><span class="w-title">Build Your Own World<span class="w-tag">CS 61B &middot; pair</span></span><span class="w-result">Seeded procedural dungeon in Java: every world rebuilds exactly from one seed.</span><span class="w-go">Watch &rarr;</span></a></li>
       </ul>
       <a href="projects.html" class="work-more">All projects &rarr;</a>
     </section>
@@ -225,8 +178,6 @@
       <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
       <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     </div>
   </footer>
 

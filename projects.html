@@ -15,7 +15,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="journals.html">Journals</a></li>
+      <li><a href="journals.html">Research Notes</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,7 +25,8 @@
     <section class="hero hero--short">
       <div class="hero-text">
         <div class="hero-tag">My Work</div>
-        <h1 class="hero-title">Recent <span class="accent">Projects</span></h1>
+        <h1 class="hero-title"><span class="accent">Projects</span></h1>
+        <p class="hero-sub">Research and independent robotics work first, then selected coursework. Each card says what I owned.</p>
       </div>
     </section>
 
@@ -34,44 +35,56 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="ai">AI / Robotics</button>
         <button class="filter-btn" data-filter="ee">Electrical Engineering</button>
-        <button class="filter-btn" data-filter="ds">Data Science</button>
         <button class="filter-btn" data-filter="sw">Software</button>
-        <button class="filter-btn" data-filter="other">Other</button>
       </div>
 
+      <h2 class="section-label">Research &amp; independent work</h2>
       <div class="card-grid" id="projectGrid">
-
         <a href="algoverse-vla-research.html" class="card" data-cat="ai">
-          <div class="card-tag ai">AI | Robotics Research</div>
-          <h3>Self-Correction for Robot Policies</h3>
-          <p>Algoverse AI research on Vision-Language-Action models. A Modal GPU harness captures OpenVLA-7B failures on LIBERO and replays them deterministically for matched-pair tests. Also covers LoRA fine-tuning and a five-architecture benchmark.</p>
-          <span class="card-result">Replay reproducibility ~50% &rarr; 30/33 · 100 matched pairs</span>
+          <div class="card-tag ai">Team research &middot; Algoverse AI</div>
+          <h3>Does language feedback help a robot recover?</h3>
+          <p>Four-person research team. I built the replay and control evaluation for OpenVLA-7B on LIBERO, found and fixed the seeding bug that made half of replayed failures &ldquo;recover&rdquo; on their own, and LoRA-fine-tuned the model on reflection data.</p>
+          <span class="card-result">Feedback and control identical on 100/100 matched pairs &middot; replays fail again 30/33 after my fix</span>
           <div class="card-footer">
             <span class="tech-pill">PyTorch</span>
             <span class="tech-pill">OpenVLA-7B</span>
+            <span class="tech-pill">LIBERO / MuJoCo</span>
             <span class="tech-pill">LoRA</span>
             <span class="card-link">Read the replay study &rarr;</span>
           </div>
         </a>
 
         <a href="residual-policy.html" class="card" data-cat="ai">
-          <div class="card-tag ai">AI | Robotics</div>
+          <div class="card-tag ai">Independent experiment &middot; Robot learning</div>
           <h3>Residual Policy Learning</h3>
-          <p>Independent project: a frozen behavior-cloning backbone on robomimic Lift, failure-mode analysis of its rollouts, and a bounded TD3+BC residual policy with a data-derived safety shield.</p>
-          <span class="card-result">Baseline grasp success 22/30 &middot; residual + shield 1.83 ms p99</span>
+          <p>Solo project. I trained and froze a behavior-cloning policy on robomimic Lift, classified all 8 of its failed grasps, and built a bounded TD3+BC residual with per-axis action limits derived from the demonstrations.</p>
+          <span class="card-result">Baseline 22/30 grasps &middot; residual evaluation pending</span>
           <div class="card-footer">
             <span class="tech-pill">PyTorch</span>
             <span class="tech-pill">Offline RL</span>
             <span class="tech-pill">robosuite</span>
-            <span class="card-link">Read the failure analysis &rarr;</span>
+            <span class="card-link">See the grasp failures &rarr;</span>
+          </div>
+        </a>
+
+        <a href="loglens.html" class="card" data-cat="sw">
+          <div class="card-tag sw">Hackathon &middot; Applied AI software</div>
+          <h3>LogLens</h3>
+          <p>A private log reader that triages robot and error logs with Gemini Nano on-device and uses the cloud only with consent. I rebuilt the evidence selector so the real failure isn&rsquo;t crowded out by repeated warnings.</p>
+          <span class="card-result">Live demo &middot; the 2 decisive lines of a 183-line sample log reach the model</span>
+          <div class="card-footer">
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Firebase AI Logic</span>
+            <span class="tech-pill">Gemini Nano</span>
+            <span class="card-link">Try it and see how it works &rarr;</span>
           </div>
         </a>
 
         <a href="bmt-testsolving.html" class="card" data-cat="ai">
-          <div class="card-tag ai">AI | Multi-Agent Systems</div>
+          <div class="card-tag ai">Independent experiment &middot; Multi-agent AI</div>
           <h3>BMT Testsolving Room</h3>
-          <p>Independent project: six Claude agents write competition math problems, secretly sabotage some, solve them blind, check them with Python, and approve or send back each one. Answer keys stay hidden through broker-enforced permissions.</p>
-          <span class="card-result">4/4 planted defects caught &middot; 8/8 problems approved</span>
+          <p>Built from my work testsolving for the Berkeley Math Tournament: six Claude agents write, secretly sabotage, blind-solve, and review competition problems, with answer keys hidden by broker-enforced permissions.</p>
+          <span class="card-result">4/4 planted defects caught in this evaluation &middot; 8/8 problems approved</span>
           <div class="card-footer">
             <span class="tech-pill">Claude</span>
             <span class="tech-pill">Cotal</span>
@@ -81,9 +94,9 @@
         </a>
 
         <div class="card card--static" data-cat="ee">
-          <div class="card-tag ee">Robotics | Electrical Engineering</div>
+          <div class="card-tag ee">Club robotics &middot; Underwater Robotics at Berkeley</div>
           <h3>Autonomous Underwater Vehicle</h3>
-          <p>Underwater Robotics at Berkeley: I design KiCad schematics for the AUV's power-distribution and safety boards, and contribute to the behavior trees that control how the vehicle operates. As Internal VP, I also coordinate recruitment and track progress across the electrical and software teams.</p>
+          <p>I design KiCad schematics for the AUV&rsquo;s power-distribution and safety boards and contribute to the behavior trees that control the vehicle. As Internal VP I coordinate across the electrical and software teams.</p>
           <span class="card-result">In progress &middot; Jan 2026 &ndash; present</span>
           <div class="card-footer">
             <span class="tech-pill">KiCad</span>
@@ -92,64 +105,56 @@
           </div>
         </div>
 
-        <a href="loglens.html" class="card" data-cat="sw">
-          <div class="card-tag sw">Software | AI</div>
-          <h3>LogLens</h3>
-          <p>Private, offline AI that reads robot and error logs: on-device Gemini Nano triage, consent-based cloud deep dives, and evidence selection that keeps the real failure from being buried in noise.</p>
-          <span class="card-result">Live demo &middot; final errors in a 183-line noisy log now reach the model</span>
-          <div class="card-footer">
-            <span class="tech-pill">TypeScript</span>
-            <span class="tech-pill">Firebase AI Logic</span>
-            <span class="card-link">See how it finds the error &rarr;</span>
-          </div>
-        </a>
+      </div>
 
+      <h2 class="section-label section-label--spaced">Selected coursework</h2>
+      <div class="card-grid card-grid--compact" id="courseGrid">
         <a href="treble-boost.html" class="card" data-cat="ee">
-          <div class="card-tag ee">Electrical Engineering</div>
+          <div class="card-tag ee">Coursework &middot; EE 64</div>
           <h3>Treble Boost Effects Box</h3>
-          <p>An op-amp bandpass circuit that boosts guitar mids/treble to drive an amp into overdrive. Hand-designed, SPICE-simulated, breadboarded, and measured on the bench.</p>
-          <span class="card-result">Measured peak gain 22.4 dB · ×11 at 1 kHz</span>
+          <p>What I built: hand-designed an op-amp bandpass boost, simulated it in LTspice, breadboarded it, measured it on the bench, and traced why the measured gain came in below simulation.</p>
+          <span class="card-result">Measured peak 22.4 dB &middot; voltage gain 11 V/V at 1 kHz</span>
           <div class="card-footer">
-            <span class="tech-pill">LTSpice</span>
+            <span class="tech-pill">LTspice</span>
             <span class="tech-pill">Op-Amp Design</span>
-            <span class="card-link">View Project &rarr;</span>
+            <span class="card-link">Read the build &rarr;</span>
           </div>
         </a>
 
         <a href="cs188-projects.html" class="card" data-cat="ai">
-          <div class="card-tag ai">AI | Machine Learning</div>
+          <div class="card-tag ai">Coursework &middot; CS 188</div>
           <h3>CS 188 Artificial Intelligence Projects</h3>
-          <p>Five Pacman AI projects: A* search with custom heuristics, minimax and expectimax game play, value iteration and Q-learning, probabilistic ghost tracking, and neural networks built from scratch.</p>
-          <span class="card-result">A* with 75% fewer nodes &middot; 97.5% on MNIST without a framework</span>
+          <p>Course supplied the Pacman framework; I implemented the agents: A* heuristics, minimax/expectimax, value iteration and Q-learning, HMM and particle-filter tracking, and neural networks without a framework.</p>
+          <span class="card-result">A*: 4,137 nodes vs. UCS 16,688, same 60-step optimal path &middot; 97.5% on MNIST</span>
           <div class="card-footer">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">Search / RL</span>
             <span class="tech-pill">Neural Nets</span>
-            <span class="card-link">View Projects &rarr;</span>
+            <span class="card-link">See results &rarr;</span>
           </div>
         </a>
 
         <a href="ee66-labs.html" class="card" data-cat="ee">
-          <div class="card-tag ee">Electrical Engineering | Signals</div>
+          <div class="card-tag ee">Coursework &middot; EE 66</div>
           <h3>EE 66 Signals &amp; Linear Algebra Labs</h3>
-          <p>Five Python notebook labs applying linear algebra and signal processing to real problems: Shazam, APS, voice recognition, image deconvolution, and medical imaging.</p>
-          <span class="card-result">5 labs completed</span>
+          <p>Course supplied the lab notebooks; I implemented the signal processing for a song identifier, acoustic positioning, an SVD voice classifier, image deblurring, and MRI/CT reconstruction.</p>
+          <span class="card-result">0.4 cm positioning from one microphone &middot; 48/48 words classified</span>
           <div class="card-footer">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">NumPy</span>
-            <span class="card-link">View Labs &rarr;</span>
+            <span class="card-link">See the labs &rarr;</span>
           </div>
         </a>
 
         <a href="byow.html#gameplay-demo" class="card" data-cat="sw">
-          <div class="card-tag sw">Software</div>
+          <div class="card-tag sw">Coursework &middot; CS 61B &middot; pair project</div>
           <h3>Build Your Own World</h3>
-          <p>A procedurally-generated 2D dungeon explorer written from scratch in Java for CS61B — seeded world generation, fog-of-war, and save/load persistence.</p>
-          <span class="card-result">Every world reproducible from one seed &middot; gameplay video</span>
+          <p>With a partner, a procedurally generated 2D dungeon explorer in Java: seeded world generation, fog-of-war, and save/load persistence.</p>
+          <span class="card-result">Every world rebuilds exactly from one seed &middot; gameplay video</span>
           <div class="card-footer">
             <span class="tech-pill">Java</span>
             <span class="tech-pill">Procedural Generation</span>
-            <span class="card-link">Watch Gameplay Demo &rarr;</span>
+            <span class="card-link">Watch gameplay &rarr;</span>
           </div>
         </a>
 
@@ -163,8 +168,6 @@
       <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
       <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     </div>
   </footer>
 

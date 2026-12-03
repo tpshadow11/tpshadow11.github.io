@@ -16,7 +16,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="journals.html" class="active">Journals</a></li>
+      <li><a href="journals.html" class="active">Research Notes</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,11 +25,11 @@
   <main>
     <section class="hero hero--short">
       <div class="hero-text">
-        <a href="journals.html" class="back-link">&larr; Back to Journals</a>
-        <div class="hero-tag">Algoverse AI Research | Summer 2026</div>
-        <h1 class="hero-title">Teaching Robots<br /><span class="accent">to Self-Correct.</span></h1>
-        <p class="hero-sub">Can a robot policy that has already failed be steered into recovering with natural-language feedback? I built the GPU evaluation infrastructure to test that question rigorously on a 7B-parameter Vision-Language-Action model.</p>
-        <p class="headline-result"><b>Headline</b>Replay reproducibility ~50% &rarr; 30/33 after my seeding fix &middot; 100 matched pairs &middot; 5 VLA architectures benchmarked</p>
+        <a href="journals.html" class="back-link">&larr; Research notes</a>
+        <div class="hero-tag">Algoverse AI Research | Team project | Summer 2026</div>
+        <h1 class="hero-title">Does language feedback<br /><span class="accent">help a robot recover?</span></h1>
+        <p class="hero-sub">We tested whether a short explanation could help OpenVLA recover after a failed manipulation attempt. Before we could trust the comparison, I found that replaying a failure reproduced it only about half the time. After I fixed how the evaluation seeded NumPy and PyTorch, 30 of 33 failures recurred in a follow-up test. In the feedback experiment, all 100 matched pairs had the same success or failure outcome under both conditions.</p>
+        <p class="headline-result"><b>Answer</b>No detectable effect: feedback and control matched on 100/100 pairs &middot; Replays failed again ~50% of the time before my seeding fix, 30/33 after</p>
         <div class="project-meta">
           <span class="tech-pill">Python</span>
           <span class="tech-pill">PyTorch</span>
@@ -48,9 +48,10 @@
       <nav class="page-toc" aria-label="On this page">
         <span>On this page</span>
         <a href="#problem">Problem</a>
+        <a href="#replay">The replay bug</a>
         <a href="#approach">Approach</a>
         <a href="#results">Results</a>
-        <a href="#what-broke">What broke</a>
+        <a href="#what-broke">Other fixes</a>
         <a href="#learned">What I learned</a>
       </nav>
 
@@ -62,11 +63,10 @@
       </dl>
 
       <div class="stat-row">
-        <div class="stat"><span class="stat-num">7B</span><span class="stat-label">parameter VLA policy evaluated on cloud GPUs</span></div>
-        <div class="stat"><span class="stat-num">5</span><span class="stat-label">VLA architectures benchmarked (OpenVLA, CogACT, MemVLA, π0, G0.5)</span></div>
-        <div class="stat"><span class="stat-num">100</span><span class="stat-label">matched episode pairs in the main controlled experiment</span></div>
-        <div class="stat"><span class="stat-num">30/33</span><span class="stat-label">failures reproduced on replay in a follow-up test after my seeding fix (up from about half)</span></div>
-        <div class="stat"><span class="stat-num">2.8k+</span><span class="stat-label">lines of pipeline code I wrote (fine-tuning, control eval, G0.5)</span></div>
+        <div class="stat"><span class="stat-num">100/100</span><span class="stat-label">matched pairs with the same success/failure outcome under feedback and control</span></div>
+        <div class="stat"><span class="stat-num">~50%</span><span class="stat-label">of replayed failures failed again <strong>before</strong> my seeding fix (44&ndash;56%)</span></div>
+        <div class="stat"><span class="stat-num">30/33</span><span class="stat-label">replayed failures failed again <strong>after</strong> the fix, in a follow-up test</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">VLA families brought up in our harness (OpenVLA, CogACT, MemVLA, &pi;0, G0.5)</span></div>
       </div>
 
       <h2 id="problem">Problem</h2>
@@ -85,11 +85,25 @@
         fed back into the policy's prompt, could help a failed robot recover.
       </p>
 
-      <h3 class="sub-h">What an episode looks like</h3>
-      <figure class="shot rollout-figure">
-        <video src="assets/video/libero-goal-wine-bottle.mp4" poster="assets/images/algoverse/libero-goal-wine-bottle-poster.png" autoplay loop muted playsinline controls preload="metadata" aria-label="Simulated robot arm picking up a wine bottle and placing it on a rack"></video>
-        <figcaption>OpenVLA-7B in our harness on the LIBERO-Goal task <em>"put the wine bottle on the rack"</em> (episode 10, success). The policy sees only this camera view and the instruction, and outputs arm actions step by step.</figcaption>
-      </figure>
+      <h2 id="replay">The replay bug: failures that &ldquo;recovered&rdquo; on their own</h2>
+      <p>
+        The whole experiment rests on <strong>replay</strong>: restore the simulator to the saved MuJoCo
+        snapshot of a failed episode, use the same seed, and run the policy again. In this study a replay
+        <em>matches</em> when the episode fails again. We compared the binary task outcome, not the full trajectory.
+      </p>
+      <p>
+        Before adding any feedback, I replayed captured failures with nothing changed. Only 44&ndash;56% failed
+        again. If half of all failures vanish on their own, any feedback condition would appear to
+        &ldquo;fix&rdquo; about half of them.
+      </p>
+      <div class="broke">
+        <h4>Why the same failure disappeared on replay</h4>
+        <dl>
+          <dt>Cause</dt><dd>LIBERO&rsquo;s <code>env.seed()</code> only reset NumPy&rsquo;s global random state, and the policy&rsquo;s PyTorch random state was never reset. The replay loop also ran only the episodes that had failed, so each replayed episode started after a different number of random draws than it had in the original full run. Same snapshot, different random stream.</dd>
+          <dt>Fix</dt><dd>Reseed NumPy <em>and</em> PyTorch with <code>set_seed_everywhere(episode_idx)</code> before every <code>env.reset()</code>, so an episode&rsquo;s random stream depends only on its own index, not on which episodes ran before it.</dd>
+          <dt>Result</dt><dd>0 of 5 replays diverged on a small batch, then 30 of 33 failures recurred in a larger follow-up test. Our best explanation for the remaining 3 is non-deterministic floating-point accumulation on the GPU; we did not isolate that experimentally.</dd>
+        </dl>
+      </div>
 
       <h2 id="approach">Approach</h2>
       <p>
@@ -127,8 +141,8 @@
           <rect x="480" y="20" width="220" height="200" rx="6" fill="#ffffff" stroke="#1c2026" stroke-opacity="0.22" />
           <rect x="480" y="20" width="220" height="4" fill="#1f62b8" />
           <text x="496" y="50" font-size="11" fill="#1f62b8" letter-spacing="1.5">STAGE 3</text>
-          <text x="496" y="74" font-size="15" font-weight="700" fill="#1c2026" font-family="Inter, sans-serif">Deterministic replay</text>
-          <text x="496" y="96" font-size="11" fill="#4f5662">Same task, init state, seed</text>
+          <text x="496" y="74" font-size="15" font-weight="700" fill="#1c2026" font-family="Inter, sans-serif">Replay from snapshot</text>
+          <text x="496" y="96" font-size="11" fill="#4f5662">Same task, MuJoCo state, seed</text>
           <rect x="496" y="110" width="188" height="44" rx="4" fill="#f3f1ec" stroke="#1c2026" stroke-opacity="0.10" />
           <text x="508" y="129" font-size="11" font-weight="700" fill="#1c2026">C1 | Reflection</text>
           <text x="508" y="145" font-size="10.5" fill="#4f5662">diagnosis in prompt</text>
@@ -146,7 +160,13 @@
           <text x="761" y="170" font-size="11" fill="#4f5662">on recovery effect</text>
         </svg>
       </div>
-      <p class="diagram-caption">Every failed episode is replayed twice from the same MuJoCo snapshot and RNG seed. The two runs differ only in the prompt, so any difference in outcome can be credited to the language feedback.</p>
+      <p class="diagram-caption">Every captured failure is replayed twice from the same MuJoCo snapshot and seed. The two runs differ only in the prompt. Because about 3 in 33 replays still diverge after the seeding fix, a single discordant pair would not prove an effect on its own; the comparison is over all pairs.</p>
+
+      <h3 class="sub-h">What an episode looks like</h3>
+      <figure class="shot rollout-figure">
+        <video src="assets/video/libero-goal-wine-bottle.mp4" poster="assets/images/algoverse/libero-goal-wine-bottle-poster.png" autoplay loop muted playsinline controls preload="metadata" aria-label="Simulated robot arm picking up a wine bottle and placing it on a rack"></video>
+        <figcaption>OpenVLA-7B in our harness on the LIBERO-Goal task <em>"put the wine bottle on the rack"</em> (episode 10). This is a <strong>successful</strong> rollout, shown only to introduce the environment. The policy sees this camera view and the instruction, and outputs arm actions step by step.</figcaption>
+      </figure>
 
       <p>A diagnosis is grounded in the measured end-effector, gripper, and object positions rather than guessed. For example:</p>
       <div class="prompt-block">In: <span class="hl">The previous attempt failed because the end-effector stalled ~0.27 m laterally from the bowl and never closed the gripper, so drive to the bowl's x,y first, then descend and close to grasp.</span> What action should the robot take to pick up the black bowl ...?<br />Out:</div>
@@ -186,41 +206,44 @@
       <p>Success rates from our harness before any feedback was added. Stronger models sit near the ceiling, which is why OpenVLA, with failure rates of 16–33%, became the main test subject for recovery.</p>
       <div class="spec-table-wrap">
         <table class="spec-table">
-          <thead><tr><th>Model</th><th>LIBERO suite</th><th class="num">Episodes</th><th class="num">Success</th></tr></thead>
+          <thead><tr><th>Model</th><th>LIBERO suite</th><th class="num">Successes / episodes</th><th class="num">Rate</th></tr></thead>
           <tbody>
-            <tr><td>OpenVLA-7B</td><td>Spatial</td><td class="num">50</td><td class="num">82%</td></tr>
-            <tr><td>OpenVLA-7B</td><td>Object</td><td class="num">31</td><td class="num">84%</td></tr>
-            <tr><td>OpenVLA-7B</td><td>Goal</td><td class="num">30</td><td class="num">83%</td></tr>
-            <tr><td>OpenVLA-7B</td><td>Long</td><td class="num">30</td><td class="num">67%</td></tr>
-            <tr><td>CogACT</td><td>Spatial</td><td class="num">20</td><td class="num">100%</td></tr>
-            <tr><td>CogACT</td><td>Goal</td><td class="num">20</td><td class="num">95%</td></tr>
-            <tr><td>MemVLA</td><td>Spatial</td><td class="num">20</td><td class="num">100%</td></tr>
-            <tr><td>π0</td><td>Spatial</td><td class="num">40</td><td class="num">85%</td></tr>
-            <tr><td>G0.5</td><td>Spatial</td><td class="num">50</td><td class="num">93%</td></tr>
+            <tr><td>OpenVLA-7B</td><td>Spatial</td><td class="num">41 / 50</td><td class="num">82%</td></tr>
+            <tr><td>OpenVLA-7B</td><td>Object</td><td class="num">26 / 31</td><td class="num">84%</td></tr>
+            <tr><td>OpenVLA-7B</td><td>Goal</td><td class="num">25 / 30</td><td class="num">83%</td></tr>
+            <tr><td>OpenVLA-7B</td><td>Long</td><td class="num">20 / 30</td><td class="num">67%</td></tr>
+            <tr><td>CogACT</td><td>Spatial</td><td class="num">20 / 20</td><td class="num">100%</td></tr>
+            <tr><td>CogACT</td><td>Goal</td><td class="num">19 / 20</td><td class="num">95%</td></tr>
+            <tr><td>MemVLA</td><td>Spatial</td><td class="num">20 / 20</td><td class="num">100%</td></tr>
+            <tr><td>&pi;0</td><td>Spatial</td><td class="num">34 / 40</td><td class="num">85%</td></tr>
+            <!-- G0.5 / Spatial row withheld: previously listed as 93% over 50 episodes, which is not a possible pooled rate (46.5/50). Re-add as successes / episodes once checked against the run logs. -->
           </tbody>
         </table>
       </div>
+      <p class="muted-note">Pooled successes over episodes in our harness. These are small samples: at 20&ndash;50 episodes, one episode moves the rate by 2&ndash;5 points.</p>
 
       <h3 class="sub-h">Controlled experiment</h3>
-      <p>Across 100 matched pairs, reflection and control produced the same outcome on every episode. That bounds the effect of prompt-based feedback to at most 3.0 percentage points on overall task success (95% confidence), which points future effort toward training-time methods.</p>
+      <p><strong>Feedback and control had identical success/failure outcomes in all 100 matched pairs we tested.</strong> Language feedback in the prompt, as we delivered it, did not change what the policy did.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Paired outcome (feedback vs. control)</th><th class="num">Pairs</th></tr></thead>
+          <tbody>
+            <tr><td>Same outcome under both conditions</td><td class="num">100</td></tr>
+            <tr><td>Feedback succeeded, control failed</td><td class="num">0</td></tr>
+            <tr><td>Control succeeded, feedback failed</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted-note"><strong>Methods.</strong> Each pair is one captured OpenVLA-7B failure on LIBERO, replayed twice from the same snapshot and seed: once with the diagnosis in the prompt, once with the same extra step budget and no text. With no discordant pairs, McNemar&rsquo;s exact test has nothing to detect. A one-sided 95% Clopper-Pearson bound puts the rate at which feedback changes an outcome at about 3% or less (1 &minus; 0.05<sup>1/100</sup> &asymp; 2.95%), assuming pairs are independent. That bound covers the failures we captured under this prompt format, not task success in general. The result points future effort toward training-time methods.</p>
 
-      <h3 class="sub-h">Language-ability probe</h3>
-      <p>Given identical frames and prompts, the base vision-language model writes a coherent failure diagnosis, but the action-fine-tuned checkpoint no longer can. This independently reproduces the catastrophic-forgetting effect reported by Hancock et al. (ICLR 2025) and lines up with the "linguistic blindness" observed by Zhang et al. (2026).</p>
+      <h3 class="sub-h">Qualitative probe: can the action-tuned model still explain a failure?</h3>
+      <p>We gave the base vision-language model and the action-fine-tuned OpenVLA checkpoint the same frame and the same prompt. The base model wrote a coherent failure diagnosis; the fine-tuned checkpoint did not. This is a qualitative spot check, not a replication: we did not score coherence systematically. It is consistent with the catastrophic forgetting reported by Hancock et al. (ICLR 2025) and the &ldquo;linguistic blindness&rdquo; described by Zhang et al. (2026).</p>
       <div class="quote-compare" style="max-width:780px;margin-bottom:1.5rem;">
         <div><span>Base VLM</span>Correctly explains that the robot missed the bowl because the gripper was misaligned.</div>
         <div><span>After action fine-tuning</span>No coherent text, even with action tokens banned and a minimum length enforced.</div>
       </div>
 
-      <h2 id="what-broke">What broke, and how I fixed it</h2>
-
-      <div class="broke">
-        <h4>Replays didn't reproduce the original failures</h4>
-        <dl>
-          <dt>Symptom</dt><dd>With no feedback at all, replaying a failed episode reproduced the failure only 44–56% of the time, so about half of any "recoveries" were noise.</dd>
-          <dt>Cause</dt><dd>LIBERO's <code>env.seed()</code> only reset NumPy's global random state. The replay loop skipped episodes, so each one consumed a different number of random draws than in the original run, and the policy's PyTorch random state was never reset at all.</dd>
-          <dt>Fix</dt><dd>Reseed NumPy <em>and</em> PyTorch with <code>set_seed_everywhere(episode_idx)</code> before every <code>env.reset()</code>. Divergences dropped to 0/5 on a small batch, then 3/33 in a larger follow-up test (30 of 33 reproduced); the remainder comes from non-deterministic GPU float accumulation.</dd>
-        </dl>
-      </div>
+      <h2 id="what-broke">Other things that broke, and how I fixed them</h2>
 
       <div class="broke">
         <h4>The feedback prompt was wrapped twice</h4>
@@ -264,7 +287,7 @@
       </ul>
 
       <div class="resource-row" style="margin-top:2rem;">
-        <a href="journals.html" class="btn btn-ghost">&larr; All Journals</a>
+        <a href="journals.html" class="btn btn-ghost">&larr; All research notes</a>
         <a href="contact.html" class="btn btn-primary">Talk to me about this work &rarr;</a>
       </div>
     </section>
@@ -276,8 +299,6 @@
       <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
       <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     </div>
   </footer>
 

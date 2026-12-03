@@ -1,6 +1,6 @@
 // Project filter
 const filterBtns = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('#projectGrid .card');
+const cards = document.querySelectorAll('#projectGrid .card, #courseGrid .card');
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {

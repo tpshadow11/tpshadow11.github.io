@@ -1107,7 +1107,8 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
 @media (max-width: 600px) { .hero--short { padding: 2.5rem 1.25rem 1rem; } .hero--short .hero-title { font-size: clamp(2.1rem, 10vw, 2.75rem); } }
 
 /* Home hero: name, lead sentence, and a real project figure */
-.hero-title--name { font-size: clamp(3rem, 7vw, 5.5rem); }
+.hero-title--name { font-size: clamp(2.6rem, 5.5vw, 4.25rem); }
+.hero:not(.hero--short) { padding-top: 4rem; padding-bottom: 3.5rem; }
 .hero-lead {
   font-family: var(--font-head);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
@@ -1324,3 +1325,25 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
 }
 .lab-pager a { color: var(--muted); transition: color 0.2s; }
 .lab-pager a:hover { color: var(--accent); }
+
+/* Small methods / caveat note under a result */
+.muted-note { font-size: 13.5px; line-height: 1.6; color: var(--muted); max-width: 760px; margin: 0.75rem 0 1.5rem; }
+.muted-note strong { color: var(--text); }
+
+/* Home: real simulator frames on a featured card */
+.feature figure.feature-frames { padding: 0; }
+.feature-frames img { display: block; width: 100%; height: auto; }
+.feature-frames figcaption { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 12px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--border); }
+.feature-frames figcaption span { padding: 0.5rem 0.6rem; }
+.feature-frames figcaption span:nth-child(2) { color: var(--accent); font-weight: 600; }
+.feature figure { margin: 0.4rem 0 1rem; }
+.work-rows .w-tag { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.15rem; }
+.section-label--spaced { margin-top: 3rem; }
+
+/* Research Notes: owner label + status line */
+.note-owner { display: block; margin-top: 0.2rem; font-size: 12px; font-weight: 600; }
+.note-owner.ai { color: var(--ai); }
+.note-owner.sw { color: var(--sw); }
+.note-owner.ee { color: var(--ee); }
+.note-status { display: block; margin-top: 0.4rem; font-weight: 600; color: var(--text); }
+.journal-entry.note .card-link { font-size: 14px; font-weight: 600; color: var(--accent); }

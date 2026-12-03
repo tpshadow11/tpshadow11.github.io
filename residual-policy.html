@@ -16,7 +16,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="journals.html" class="active">Journals</a></li>
+      <li><a href="journals.html" class="active">Research Notes</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,11 +25,11 @@
   <main>
     <section class="hero hero--short">
       <div class="hero-text">
-        <a href="journals.html" class="back-link">&larr; Back to Journals</a>
+        <a href="journals.html" class="back-link">&larr; Research notes</a>
         <div class="hero-tag">Independent Project | Fall 2026</div>
         <h1 class="hero-title">Residual Policy<br /><span class="accent">Learning.</span></h1>
-        <p class="hero-sub">Can a small learned correction, bounded and safety-shielded, fix where a frozen robot policy fails? I trained a behavior-cloning backbone on a simulated grasp-and-lift task, traced exactly where and why it fails, and designed a bounded residual policy and safety shield around it.</p>
-        <p class="headline-result"><b>Results</b>Baseline (BC) grasp success: 22/30 &middot; Residual + shield latency: 1.83 ms p99 &middot; Residual + shield grasp success: evaluation pending</p>
+        <p class="hero-sub">My behavior-cloning policy missed the grasp in 8 of 30 simulated lift attempts. I instrumented every rollout: the failures came within 2.9 cm of the cube on average, then stalled short of it or closed the gripper late. So I built a small residual policy whose corrections are bounded per axis, plus a clamp that keeps every action inside the range the demonstrators used. Whether the residual raises the success rate is still being evaluated.</p>
+        <p class="headline-result"><b>Results</b>Baseline (BC) grasp success: 22/30 &middot; Residual + action clamp: 1.83 ms p99 per policy step &middot; Residual grasp success: evaluation pending</p>
         <div class="project-meta">
           <span class="tech-pill">Python</span>
           <span class="tech-pill">PyTorch</span>
@@ -61,8 +61,8 @@
 
       <div class="stat-row">
         <div class="stat"><span class="stat-num">22/30</span><span class="stat-label"><strong>Baseline (BC)</strong> grasp success on 30 seeded rollouts (73.3%)</span></div>
-        <div class="stat"><span class="stat-num">1.83 ms</span><span class="stat-label"><strong>Residual + shield</strong> p99 latency, far inside a 50 ms control period</span></div>
-        <div class="stat"><span class="stat-num">Pending</span><span class="stat-label"><strong>Residual + shield</strong> grasp success: evaluation re-run in progress</span></div>
+        <div class="stat"><span class="stat-num">1.83 ms</span><span class="stat-label"><strong>Residual + clamp</strong> p99 per policy step (forward pass + clamp, not the simulator step), well inside a 50 ms control period</span></div>
+        <div class="stat"><span class="stat-num">Pending</span><span class="stat-label"><strong>Residual + clamp</strong> grasp success: evaluation re-run in progress</span></div>
         <div class="stat"><span class="stat-num">99%</span><span class="stat-label">of BC gripper errors fall within &plusmn;5 steps of the grasp</span></div>
         <div class="stat"><span class="stat-num">20.9k</span><span class="stat-label">parameters in the residual head, 29% the size of the backbone</span></div>
       </div>
@@ -102,7 +102,7 @@
         asserted it stayed frozen.
       </p>
 
-      <h3 class="sub-h">2. Finding where BC fails</h3>
+      <h3 class="sub-h" id="failures">2. Finding where BC fails</h3>
       <p>
         Offline, translation error is largest early in each demo, and gripper error is nearly zero
         except in the grasp phase. The gripper sign disagrees with the demonstrator on only 2.14% of
@@ -144,7 +144,7 @@
         <li><strong>Training:</strong> soft target updates (&tau; = 0.005), 5,000 steps at batch 256. Critic loss fell from 0.21 to about 3&times;10<sup>&minus;4</sup> and both losses were flat after about 3,000 steps.</li>
       </ul>
 
-      <h3 class="sub-h">4. A safety shield</h3>
+      <h3 class="sub-h">4. Per-axis action limits (the &ldquo;shield&rdquo;)</h3>
       <p>
         The last line of defense clips each action dimension to the range the demonstrators used,
         widened by exactly that dimension's residual bound (the largest legitimate correction),
@@ -160,7 +160,7 @@
           <tbody>
             <tr><td>Success (30 rollouts, seed 42)</td><td class="num">73.3% (22/30)</td><td class="num">Re-run pending (see below)</td></tr>
             <tr><td>Mean steps on success</td><td class="num">50.6</td><td class="num">&mdash;</td></tr>
-            <tr><td>p99 policy latency</td><td class="num">0.90 ms</td><td class="num">1.83 ms</td></tr>
+            <tr><td>p99 policy-step latency (forward pass + clamp)</td><td class="num">0.90 ms</td><td class="num">1.83 ms</td></tr>
             <tr><td>Parameters</td><td class="num">72,711</td><td class="num">93,582 (72,711 frozen + 20,871 residual)</td></tr>
           </tbody>
         </table>
@@ -224,7 +224,7 @@
       </ul>
 
       <div class="resource-row" style="margin-top:2rem;">
-        <a href="journals.html" class="btn btn-ghost">&larr; All Journals</a>
+        <a href="journals.html" class="btn btn-ghost">&larr; All research notes</a>
         <a href="contact.html" class="btn btn-primary">Talk to me about this work &rarr;</a>
       </div>
     </section>
@@ -236,8 +236,6 @@
       <a href="mailto:troyluanpham@gmail.com" class="social-icon social-icon--sm" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
       <a href="https://www.linkedin.com/in/troy-pham" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://github.com/tpshadow11" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.youtube.com/@troyphammusic" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
-      <a href="https://www.instagram.com/troypham2005/" target="_blank" rel="noopener" class="social-icon social-icon--sm" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     </div>
   </footer>
 
