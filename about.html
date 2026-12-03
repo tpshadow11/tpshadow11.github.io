@@ -52,12 +52,12 @@
           <ul>
             <li>Researched simulation-grounded self-correction for Vision-Language-Action (VLA) robot policies, testing whether natural-language failure diagnoses help a 7B OpenVLA policy recover on the LIBERO manipulation benchmark.</li>
             <li>Built a Modal GPU evaluation harness that captures failed episodes and replays them deterministically for matched-pair experiments. Fixed a seeding bug that raised failure reproducibility from about half of replays to 30 of 33 in a follow-up test.</li>
-            <li>Automated failure diagnosis with the Claude API, LoRA-fine-tuned OpenVLA-7B on synthetic reflection data, and benchmarked five VLA architectures (OpenVLA, CogACT, MemVLA, π0, G0.5).</li>
+            <li>Automated failure diagnosis with the Claude API, LoRA-fine-tuned OpenVLA-7B on synthetic reflection data, benchmarked five VLA families on LIBERO (OpenVLA, CogACT, MemVLA, π0, π0.5), and integrated Galaxea G0.5.</li>
           </ul>
           <a href="algoverse-vla-research.html" class="exp-more">Read the replay study &rarr;</a>
         </div>
 
-        <div class="exp-item">
+        <div class="exp-item" id="auv">
           <div class="exp-head">
             <div><span class="exp-title">Internal Vice President — Electrical Team Member - Controls Team Member</span> — <span class="exp-org">Underwater Robotics at Berkeley</span></div>
             <span class="exp-date">Jan 2026 – Present</span>
@@ -67,6 +67,11 @@
             <li>Integrating circuit, power, and battery systems and creating PCB schematics using KiCad, GitHub, and Autodesk for the club's autonomous underwater vehicle (AUV).</li>
             <li>Coordinating with the Electrical and Mechanical Leads on AUV construction, and representing the club at outreach events and competitions.</li>
           </ul>
+          <div class="board-gallery">
+            <figure><img src="assets/images/auv/power-board-3d.png" alt="3D render of the AUV power-distribution board with screw terminals and fuse holders" width="498" height="494" loading="lazy" /><figcaption>Power-distribution board, 3D render</figcaption></figure>
+            <figure><img src="assets/images/auv/power-board-layout.png" alt="PCB layout of the power-distribution board showing battery input, 19 V and 5 V outputs, and fused channels" width="372" height="528" loading="lazy" /><figcaption>PCB layout: battery in, fused 19 V and 5 V outputs</figcaption></figure>
+            <figure class="board-wide"><img src="assets/images/auv/buck-19v-schematic.png" alt="Schematic of a 19 V buck converter built around a TPS54560" width="1248" height="356" loading="lazy" /><figcaption>19 V buck converter (TPS54560) that feeds the 19 V rail</figcaption></figure>
+          </div>
         </div>
 
         <div class="exp-item">
