@@ -34,25 +34,42 @@ if (!reduceMotion) document.querySelectorAll('.card').forEach((card, i) => {
   }, 80 + i * 70);
 });
 
-// ── Formal / informal mode switch (last item in the header) ──────
+// ── Light / Dark switch (last item in the header) ────────────────
 (function () {
   const root = document.documentElement;
   const nav = document.querySelector('.navbar');
   if (!nav) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'mode-switch';
   btn.setAttribute('role', 'switch');
-  btn.setAttribute('aria-label', 'Informal mode');
-  btn.innerHTML = '<span class="mode-switch-label mode-switch-label--formal" aria-hidden="true">Formal</span>' +
+  btn.setAttribute('aria-label', 'Dark mode');
+  btn.innerHTML = '<span class="mode-switch-label mode-switch-label--light" aria-hidden="true">Light</span>' +
     '<span class="mode-switch-track" aria-hidden="true"><span class="mode-switch-thumb"></span></span>' +
-    '<span class="mode-switch-label mode-switch-label--informal" aria-hidden="true">Informal</span>';
-  const sync = () => btn.setAttribute('aria-checked', root.dataset.mode === 'informal' ? 'true' : 'false');
+    '<span class="mode-switch-label mode-switch-label--dark" aria-hidden="true">Dark</span>';
+  const isDark = () => root.dataset.theme === 'dark';
+  const sync = () => btn.setAttribute('aria-checked', isDark() ? 'true' : 'false');
+  const apply = dark => {
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    try { localStorage.setItem('site-theme', dark ? 'dark' : 'light'); localStorage.removeItem('site-mode'); } catch (e) {}
+  };
+  let busy = false;
   btn.addEventListener('click', () => {
-    const informal = root.dataset.mode !== 'informal';
-    if (informal) root.dataset.mode = 'informal'; else delete root.dataset.mode;
-    try { localStorage.setItem('site-mode', informal ? 'informal' : 'formal'); } catch (e) {}
-    sync();
+    if (busy) return;
+    const dark = !isDark();
+    btn.setAttribute('aria-checked', dark ? 'true' : 'false'); // the little sky starts moving right away
+    if (reduce) { apply(dark); return; }
+    busy = true;
+    if (document.startViewTransition) {
+      root.classList.toggle('to-light', !dark);
+      const t = document.startViewTransition(() => apply(dark));
+      t.finished.finally(() => { root.classList.remove('to-light'); busy = false; });
+    } else {
+      root.classList.add('theme-fading');
+      apply(dark);
+      setTimeout(() => { root.classList.remove('theme-fading'); busy = false; }, 950);
+    }
   });
   sync();
   nav.appendChild(btn);

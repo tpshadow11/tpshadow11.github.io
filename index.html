@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Troy — Portfolio</title>
   <link rel="stylesheet" href="css/style.css" />
-  <script>try{if(localStorage.getItem("site-mode")==="informal")document.documentElement.dataset.mode="informal"}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("site-theme")||(localStorage.getItem("site-mode")==="informal"?"dark":"");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet" />
 </head>
@@ -25,11 +25,11 @@
   <main>
     <section class="hero">
       <div class="hero-text">
-        <div class="hero-tag only-formal">Based in Berkeley, CA</div>
-        <div class="hero-tag hero-tag--term only-informal">troy@berkeley:~$ whoami</div>
+        <div class="hero-tag only-light">Based in Berkeley, CA</div>
+        <div class="hero-tag hero-tag--term only-dark">troy@berkeley:~$ whoami</div>
         <h1 class="hero-title hero-title--name">Troy Pham</h1>
         <p class="hero-lead">I like figuring out why robots fail.</p>
-        <p class="hero-chips only-informal"><span>applied math</span><span>robot failures</span><span>circuits</span><span>AI agents</span><span>math tournaments</span></p>
+        <p class="hero-chips only-dark"><span>applied math</span><span>robot failures</span><span>circuits</span><span>AI agents</span><span>math tournaments</span></p>
         <p class="hero-intro">I&rsquo;m an Applied Mathematics student at UC Berkeley. I build simulation tools to replay failures, trace what went wrong, and test whether a fix helps. I&rsquo;m looking for early-career roles in robotics software and applied ML.</p>
         <div class="hero-cta">
           <a href="algoverse-vla-research.html" class="btn btn-primary">Read the replay study &rarr;</a>
