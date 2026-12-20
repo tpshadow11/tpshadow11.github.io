@@ -45,9 +45,9 @@ if (!reduceMotion) document.querySelectorAll('.card').forEach((card, i) => {
   btn.className = 'mode-switch';
   btn.setAttribute('role', 'switch');
   btn.setAttribute('aria-label', 'Dark mode');
-  btn.innerHTML = '<span class="mode-switch-label mode-switch-label--light" aria-hidden="true">Light</span>' +
+  btn.innerHTML = '<svg class="mode-switch-icon mode-switch-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' +
     '<span class="mode-switch-track" aria-hidden="true"><span class="mode-switch-thumb"></span></span>' +
-    '<span class="mode-switch-label mode-switch-label--dark" aria-hidden="true">Dark</span>';
+    '<svg class="mode-switch-icon mode-switch-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   const isDark = () => root.dataset.theme === 'dark';
   const sync = () => btn.setAttribute('aria-checked', isDark() ? 'true' : 'false');
   const apply = dark => {

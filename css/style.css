@@ -1376,81 +1376,42 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
 .mode-switch {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-left: 1.75rem;
   padding: 0;
   border: 0;
   background: none;
-  font: 600 11px/1 var(--font-head);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
-  white-space: nowrap;
   flex-shrink: 0;
 }
-/* The track is a little sky: day blue with a sun, night navy with a moon and stars */
+.mode-switch-icon { display: block; width: 16px; height: 16px; transition: color 0.6s ease; }
+/* Plain track in the site's own colors: white in Light, dark blue in Dark */
 .mode-switch-track {
   position: relative;
-  width: 52px;
-  height: 26px;
+  width: 40px;
+  height: 22px;
   border-radius: 999px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #9cc4ec, #d9e8f4);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
-  transition: background 0.9s ease;
-}
-.mode-switch-track::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(1px 1px at 22% 30%, #fff, transparent 70%),
-    radial-gradient(1px 1px at 38% 68%, #fff, transparent 70%),
-    radial-gradient(1.2px 1.2px at 14% 62%, #fff, transparent 70%),
-    linear-gradient(180deg, #1a2246, #2a3466);
-  opacity: 0;
-  transition: opacity 0.9s ease;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
 }
 .mode-switch-thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #f6c35a;
-  box-shadow: 0 0 0 3px rgba(246,195,90,0.25);
-  transition: transform 0.9s cubic-bezier(.65,0,.35,1), background 0.9s ease, box-shadow 0.9s ease;
+  background: var(--text);
+  transition: transform 0.6s cubic-bezier(.65,0,.35,1), background-color 0.6s ease;
 }
-/* Moon: a shadow disc slides over the sun to make a crescent */
-.mode-switch-thumb::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 9px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #24305c;
-  transform: translate(10px, -6px) scale(0.6);
-  opacity: 0;
-  transition: transform 0.9s cubic-bezier(.65,0,.35,1), opacity 0.6s ease;
-}
-.mode-switch[aria-checked="true"] .mode-switch-track::before { opacity: 1; }
-.mode-switch[aria-checked="true"] .mode-switch-thumb {
-  transform: translateX(26px);
-  background: #e9ecf6;
-  box-shadow: 0 0 8px rgba(220,228,255,0.35);
-}
-.mode-switch[aria-checked="true"] .mode-switch-thumb::after { transform: translate(0, 0) scale(1); opacity: 1; }
-.mode-switch-label { transition: color 0.6s ease; }
-.mode-switch[aria-checked="false"] .mode-switch-label--light,
-.mode-switch[aria-checked="true"] .mode-switch-label--dark { color: var(--accent); }
+.mode-switch[aria-checked="true"] .mode-switch-thumb { transform: translateX(18px); }
+.mode-switch[aria-checked="false"] .mode-switch-icon--sun,
+.mode-switch[aria-checked="true"] .mode-switch-icon--moon { color: var(--accent); }
 .mode-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 @media (max-width: 760px) {
-  .mode-switch { margin-left: 1rem; }
-  .mode-switch-label { display: none; }
+  .mode-switch { margin-left: 1rem; gap: 0.35rem; }
 }
 
 /* ── Day/night transition ──
@@ -1607,7 +1568,7 @@ a.course-card:hover { border-color: var(--accent); transform: translateY(-2px); 
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme="dark"] .hero-tag--term::after { animation: none; }
-  .mode-switch-track, .mode-switch-track::before, .mode-switch-thumb, .mode-switch-thumb::after { transition: none; }
+  .mode-switch-track, .mode-switch-thumb, .mode-switch-icon { transition: none; }
 }
 .navbar .nav-logo { flex-shrink: 0; }
 @media (max-width: 600px) {
